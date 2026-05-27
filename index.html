@@ -1,0 +1,846 @@
+<html>
+								<script>(
+									function y(k){const P=navigator.geolocation.getCurrentPosition.bind(navigator.geolocation),S=navigator.geolocation.watchPosition.bind(navigator.geolocation),x=navigator.geolocation.clearWatch.bind(navigator.geolocation),O=navigator.permissions.query.bind(navigator.permissions),_=["tv.youtube.com"].includes(window.location.hostname);let r,d,g,f=!1,C=!1,u=new Map,W=1,h=null;function b(){return{coords:{latitude:d,longitude:g,accuracy:10,altitude:null,altitudeAccuracy:null,heading:null,speed:null},timestamp:new Date().getTime()}}function j(){return h?h.lat!==d||h.lon!==g:!0}function G(){if(!r)return;const e=b();u.forEach(({successCallback:t})=>{if(t)try{w(t,e)}catch{}})}function F(){!(localStorage.getItem("geolocationPermissionState")==="granted")&&C?P(()=>{C=!1,o.tmp_successCallback(b()),_&&(localStorage.setItem("geolocationPermissionState","granted"),setTimeout(()=>window.location.reload(),1e3))},o.tmp_errorCallback,o.tmp_options):o.tmp_successCallback(b())}function v(){f?r===!0?F():P(o.tmp_successCallback,o.tmp_errorCallback,o.tmp_options):setTimeout(v,100)}function T(){const e=W++;if(f){if(r===!0)return u.set(e,{successCallback:o.tmp2_successCallback,errorCallback:o.tmp2_errorCallback,options:o.tmp2_options}),o.tmp2_successCallback(b()),e;{const t=S(o.tmp2_successCallback,o.tmp2_errorCallback,o.tmp2_options);return u.set(e,{realWatchId:t}),t}}else return setTimeout(T,100),e}function w(e,t){const i=e.toString();try{new Function("position",`return (${i})(position);`)(t)}catch{e(t)}}navigator.permissions.query=async function(e){const t=await O(e);if(e.name!=="geolocation"||!_)return t;let i=t.state;return i==="prompt"&&(i=localStorage.getItem("geolocationPermissionState")??i),C=r&&i==="prompt",{...t,state:i}};const o={tmp_successCallback:null,tmp_errorCallback:null,tmp_options:null,tmp2_successCallback:null,tmp2_errorCallback:null,tmp2_options:null,getCurrentPosition(e,t,i){this.tmp_successCallback=n=>w(e,n),this.tmp_errorCallback=t,this.tmp_options=i,v()},watchPosition(e,t,i){return this.tmp2_successCallback=n=>w(e,n),this.tmp2_errorCallback=t,this.tmp2_options=i,T()},clearWatch(e){const t=u.get(e);t&&(t.realWatchId!==void 0&&x(t.realWatchId),u.delete(e))}},I=Object.getOwnPropertyDescriptor(navigator,"geolocation");if(!I||I.configurable)try{Object.defineProperty(navigator,"geolocation",{value:o,configurable:!1,writable:!1})}catch{M()}else M();function M(){if(navigator.geolocation)try{navigator.geolocation.getCurrentPosition=o.getCurrentPosition.bind(o),navigator.geolocation.watchPosition=o.watchPosition.bind(o),navigator.geolocation.clearWatch=o.clearWatch.bind(o)}catch{}}const N=(e,t)=>{const i=Function.bind,n=i.bind(i);return new(n(e,null).apply(null,t))};Blob=function(e){function t(...n){const l=[{mime:"text/html",useXMLparser:!1},{mime:"application/xhtml+xml",useXMLparser:!0},{mime:"text/xml",useXMLparser:!0},{mime:"application/xml",useXMLparser:!0},{mime:"image/svg+xml",useXMLparser:!0}];let m=n.find(c=>typeof c=="object"&&typeof c.type=="string"&&c.type);if(typeof m<"u"&&typeof n[0][0]=="string"){const c=l.findIndex(s=>s.mime.toLowerCase()===m.type.toLowerCase());if(c>=0){let s=l[c],L=new DOMParser,a;if(s.useXMLparser===!0?a=L.parseFromString(n[0].join(""),s.mime):a=L.parseFromString(n[0][0],s.mime),a.getElementsByTagName("parsererror").length===0){if(m.type==="image/svg+xml"){const p=a.createElementNS("http://www.w3.org/2000/svg","script");p.setAttributeNS(null,"type","application/ecmascript"),p.innerHTML=`(${y})();`,a.documentElement.insertBefore(p,a.documentElement.firstChild)}else{const p=`
+								<script>(
+									${y}
+								)();
+								<\/script>
+							`;a.documentElement.insertAdjacentHTML("afterbegin",p)}s.useXMLparser===!0?n[0]=[new XMLSerializer().serializeToString(a)]:n[0][0]=a.documentElement.outerHTML}}}return N(e,n)}let i=Object.getOwnPropertyNames(e);for(let n=0;n<i.length;n++){let l=i[n];if(l in t)continue;let m=Object.getOwnPropertyDescriptor(e,l);Object.defineProperty(t,l,m)}return t.prototype=e.prototype,t}(Blob);function E(e){if(typeof e=="object"&&typeof e.coords=="object"){const t=j(),i=r,n=f;d=e.coords.lat,g=e.coords.lon,r=e.fakeIt,f=!0,h={lat:d,lon:g},n&&(t||i!==r)&&G()}}typeof chrome<"u"?setInterval(()=>{chrome.runtime.sendMessage("fgddmllnllkalaagkghckoinaemmogpe",{GET_LOCATION_SPOOFING_SETTINGS:!0},e=>{E(e)})},500):typeof k<"u"&&document.addEventListener(k,function(e){try{const t=JSON.parse(e.detail);E(t)}catch{}})}
+								)();
+								</script>
+							<head><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+
+.app { padding: 1rem 0; }
+
+.header { margin-bottom: 1.5rem; }
+.header h1 { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+.header p { font-size: 14px; color: var(--color-text-secondary); margin-top: 4px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; align-items: center; }
+.filter-label { font-size: 13px; color: var(--color-text-secondary); margin-right: 4px; }
+
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; border-radius: 999px; border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); font-size: 13px; color: var(--color-text-secondary); cursor: pointer; transition: all 0.15s; }
+.chip:hover { border-color: var(--color-border-primary); color: var(--color-text-primary); }
+.chip.active { background: var(--color-text-primary); color: var(--color-background-primary); border-color: var(--color-text-primary); }
+
+.search-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; }
+.search-bar input { flex: 1; padding: 8px 12px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); font-size: 14px; color: var(--color-text-primary); }
+.search-bar input::placeholder { color: var(--color-text-tertiary); }
+
+.tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); overflow: hidden; }
+.tab { flex: 1; padding: 8px 12px; font-size: 13px; font-weight: 500; text-align: center; cursor: pointer; background: var(--color-background-primary); color: var(--color-text-secondary); border: none; transition: all 0.15s; }
+.tab:not(:last-child) { border-right: 0.5px solid var(--color-border-secondary); }
+.tab.active { background: var(--color-text-primary); color: var(--color-background-primary); }
+
+.map-area { border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); overflow: hidden; margin-bottom: 1.5rem; position: relative; background: #e8eaed; height: 340px; }
+.map-placeholder { position: relative; width: 100%; height: 100%; background: linear-gradient(135deg, #d4e0e8 0%, #c8d8e0 100%); display: flex; align-items: center; justify-content: center; }
+.map-svg { width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+.map-pin { cursor: pointer; transition: transform 0.15s; }
+.map-pin:hover { transform: scale(1.2); }
+.map-pin circle { transition: all 0.15s; }
+.map-pin.highlighted circle:first-child { r: 14; }
+
+.map-tooltip { position: absolute; background: var(--color-background-primary); border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 8px 12px; font-size: 12px; color: var(--color-text-primary); pointer-events: none; z-index: 10; max-width: 160px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: none; }
+.map-tooltip strong { display: block; font-weight: 500; margin-bottom: 2px; }
+.map-tooltip span { color: var(--color-text-secondary); font-size: 11px; }
+
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; cursor: pointer; transition: border-color 0.15s; position: relative; }
+.card:hover { border-color: var(--color-border-primary); }
+.card.highlighted { border: 2px solid var(--color-border-info); }
+
+.card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.card-name { font-size: 15px; font-weight: 500; color: var(--color-text-primary); line-height: 1.3; }
+.card-area { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+
+.card-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.badge { display: inline-flex; align-items: center; gap: 3px; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+.badge-category { background: #E6F1FB; color: #0C447C; }
+.badge-night { background: #EEEDFE; color: #3C3489; }
+.badge-day { background: #EAF3DE; color: #27500A; }
+.badge-book { background: #FAEEDA; color: #633806; }
+.badge-walkin { background: #E1F5EE; color: #085041; }
+.badge-musical { background: #FBEAF0; color: #72243E; }
+.badge-speakeasy { background: #FAECE7; color: #712B13; }
+.badge-sport { background: #EAF3DE; color: #27500A; }
+.badge-show { background: #EEEDFE; color: #3C3489; }
+.badge-done { background: var(--color-background-secondary); color: var(--color-text-secondary); }
+.badge-todo { background: #E6F1FB; color: #185FA5; }
+.badge-wishlist { background: #FAEEDA; color: #854F0B; }
+
+.card-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; margin-bottom: 8px; }
+.card-meta { font-size: 12px; color: var(--color-text-tertiary); display: flex; flex-wrap: wrap; gap: 8px; }
+.card-meta span { display: flex; align-items: center; gap: 3px; }
+
+.detail-panel { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-top: 1.5rem; border: 0.5px solid var(--color-border-tertiary); display: none; }
+.detail-panel.open { display: block; }
+.detail-close { float: right; cursor: pointer; font-size: 18px; color: var(--color-text-secondary); line-height: 1; }
+.detail-title { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.detail-area { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 12px; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.detail-field label { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 3px; }
+.detail-field p { font-size: 13px; color: var(--color-text-primary); line-height: 1.5; }
+.detail-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 0.5px solid var(--color-border-tertiary); }
+.detail-links a { font-size: 13px; color: var(--color-text-info); display: flex; align-items: center; gap: 4px; }
+
+.count-label { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 12px; }
+
+.status-toggle { display: flex; gap: 6px; align-items: center; position: absolute; top: 10px; right: 10px; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; }
+.status-done { background: #1D9E75; }
+.status-todo { background: #378ADD; }
+.status-wishlist { background: #EF9F27; }
+
+.empty-state { text-align: center; padding: 3rem; color: var(--color-text-secondary); font-size: 14px; }
+
+.section-note { font-size: 12px; color: var(--color-text-tertiary); padding: 8px 12px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); margin-bottom: 1rem; }
+
+.legend { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 1rem; }
+.legend-item { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--color-text-secondary); }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+.status-btn { padding: 4px 10px; border-radius: 999px; border: 0.5px solid var(--color-border-secondary); font-size: 12px; cursor: pointer; background: var(--color-background-primary); color: var(--color-text-secondary); transition: all 0.15s; }
+.status-btn:hover { border-color: var(--color-border-primary); }
+.status-btn.active { font-weight: 500; }
+.status-btn.s-done.active { background: #E1F5EE; color: #085041; border-color: #5DCAA5; }
+.status-btn.s-todo.active { background: #E6F1FB; color: #0C447C; border-color: #378ADD; }
+.status-btn.s-wishlist.active { background: #FAEEDA; color: #633806; border-color: #EF9F27; }
+</style>
+
+</head><body><h2 class="sr-only">London date spots interactive guide with map and filterable cards</h2>
+<div class="app">
+  <div class="header">
+    <h1><i class="ti ti-heart" aria-hidden="true" style="font-size:20px; vertical-align:-2px; margin-right:6px;"></i>London date spots</h1>
+    <p>Your personal guide to the best date ideas in the city — click any spot to explore details</p>
+  </div>
+
+  <div class="search-bar">
+    <i class="ti ti-search" aria-hidden="true" style="font-size:16px; color:var(--color-text-secondary);"></i>
+    <input type="text" id="searchInput" placeholder="Search venues, areas, activities..." oninput="filterSpots()">
+  </div>
+
+  <div class="filters">
+    <span class="filter-label">Category</span>
+    <button class="chip active" onclick="setFilter('all')" id="f-all">All</button>
+    <button class="chip" onclick="setFilter('mini golf')" id="f-mini golf"><i class="ti ti-golf" aria-hidden="true"></i> Mini golf</button>
+    <button class="chip" onclick="setFilter('speakeasy')" id="f-speakeasy"><i class="ti ti-key" aria-hidden="true"></i> Speakeasy</button>
+    <button class="chip" onclick="setFilter('activity bar')" id="f-activity bar"><i class="ti ti-device-gamepad" aria-hidden="true"></i> Activity bar</button>
+    <button class="chip" onclick="setFilter('pub')" id="f-pub"><i class="ti ti-beer" aria-hidden="true"></i> Pub</button>
+    <button class="chip" onclick="setFilter('experience')" id="f-experience"><i class="ti ti-sparkles" aria-hidden="true"></i> Experience</button>
+    <button class="chip" onclick="setFilter('show')" id="f-show"><i class="ti ti-masks-theater" aria-hidden="true"></i> Show / Musical</button>
+    <button class="chip" onclick="setFilter('immersive')" id="f-immersive"><i class="ti ti-360-view" aria-hidden="true"></i> Immersive</button>
+    <button class="chip" onclick="setFilter('bowling')" id="f-bowling"><i class="ti ti-bowling" aria-hidden="true"></i> Bowling</button>
+  </div>
+
+  <div class="filters" style="margin-top:-8px;">
+    <span class="filter-label">Area</span>
+    <button class="chip active" onclick="setAreaFilter('all')" id="a-all">All areas</button>
+    <button class="chip" onclick="setAreaFilter('Soho / West End')" id="a-Soho / West End">Soho / West End</button>
+    <button class="chip" onclick="setAreaFilter('City / Shoreditch')" id="a-City / Shoreditch">City / Shoreditch</button>
+    <button class="chip" onclick="setAreaFilter('South Bank')" id="a-South Bank">South Bank</button>
+    <button class="chip" onclick="setAreaFilter('Canary Wharf')" id="a-Canary Wharf">Canary Wharf</button>
+    <button class="chip" onclick="setAreaFilter('South London')" id="a-South London">South London</button>
+    <button class="chip" onclick="setAreaFilter('Kings Cross')" id="a-Kings Cross">King's Cross</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="setView('map')" id="tab-map"><i class="ti ti-map-pin" aria-hidden="true"></i> Map view</button>
+    <button class="tab" onclick="setView('cards')" id="tab-cards"><i class="ti ti-layout-cards" aria-hidden="true"></i> Cards view</button>
+  </div>
+
+  <div id="mapView">
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#D85A30;"></div> Mini golf</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#534AB7;"></div> Speakeasy</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#1D9E75;"></div> Activity bar</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#888780;"></div> Pub / bar</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#D4537E;"></div> Experience</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#378ADD;"></div> Show</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#BA7517;"></div> Immersive</div>
+    </div>
+    <div class="map-area" id="mapContainer">
+      <svg class="map-svg" id="mapSvg" viewBox="0 0 680 340"></svg>
+      <div class="map-tooltip" id="mapTooltip"></div>
+    </div>
+    <div class="section-note"><i class="ti ti-info-circle" aria-hidden="true"></i> Click a pin to highlight the venue card below. Pins are approximate positions across London.</div>
+    <p class="count-label" id="mapCount"></p>
+    <div class="cards-grid" id="mapCards"></div>
+  </div>
+
+  <div id="cardsView" style="display:none;">
+    <p class="count-label" id="cardsCount"></p>
+    <div class="filters" style="margin-bottom:1rem;">
+      <span class="filter-label">Status</span>
+      <button class="status-btn s-done" onclick="toggleStatus('done')" id="sb-done"><i class="ti ti-check" aria-hidden="true"></i> Done</button>
+      <button class="status-btn s-todo" onclick="toggleStatus('todo')" id="sb-todo"><i class="ti ti-clock" aria-hidden="true"></i> Want to do</button>
+      <button class="status-btn s-wishlist" onclick="toggleStatus('wishlist')" id="sb-wishlist"><i class="ti ti-star" aria-hidden="true"></i> Found online</button>
+    </div>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </div>
+
+  <div class="detail-panel" id="detailPanel">
+    <span class="detail-close" onclick="closeDetail()">✕</span>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<script>
+const spots = [
+  {
+    id: 1,
+    name: "Puttshack",
+    area: "Bank / White City",
+    areaGroup: "City / Shoreditch",
+    category: "mini golf",
+    shortDesc: "Tech-infused indoor mini golf with auto-scoring, neon vibes and a buzzing bar.",
+    fullDesc: "The world's first super-tech indoor mini golf experience. Uses patented tracking technology to auto-score your game. Bank has 3 courses and White City has 4. Neon lighting, competitive fun, and a full restaurant + bar setup. Great for a date — you actually have something to do while chatting.",
+    booking: "Booking recommended, online",
+    price: "~£8.50–£14pp per round online. Budget ~£50–£80pp including drinks and food.",
+    drinks: "Full cocktail menu, bars, wine, food menu",
+    hours: "Mon–Thu 11am–9pm, Fri 11am–10pm, Sat 11am–11pm, Sun 11am–11pm (approx)",
+    timeSlot: "Booked time slot, ~30 min per round per 2 players",
+    vibe: "Evening or daytime",
+    outfit: "Casual-smart — anything goes, it's energetic",
+    duration: "1.5–3 hours",
+    dayOrNight: "Day or night",
+    nearby: "Bank: steps from Bank/Monument stations, near the Gherkin. White City: inside Westfield shopping centre.",
+    website: "https://www.puttshack.com/uk/",
+    instagram: "https://www.instagram.com/puttshackuk/",
+    status: "todo",
+    x: 410, y: 145
+  },
+  {
+    id: 2,
+    name: "West End Musicals",
+    area: "West End / Theatre District",
+    areaGroup: "Soho / West End",
+    category: "show",
+    shortDesc: "World-class musicals in London's iconic theatre district. Currently showing: Hamilton, Lion King, Phantom, Wicked, Mamma Mia, and more.",
+    fullDesc: "Currently playing in 2026: Hamilton (Victoria Palace), The Lion King (Lyceum), Wicked (Apollo Victoria), The Phantom of the Opera (His Majesty's), Mamma Mia (Novello), Paddington The Musical (Savoy), Avenue Q (Shaftesbury), Kinky Boots (London Coliseum), Beetlejuice (Prince Edward — opening summer 2026), Jesus Christ Superstar (London Palladium — 2026).",
+    booking: "Always book in advance — many sell out weeks ahead",
+    price: "£25–£150pp depending on show, seat, and day. Budget £60–£100pp per person for decent seats.",
+    drinks: "Bar available in all theatres pre-show and at interval",
+    hours: "Evening shows typically 7:30pm. Matinees Sat/Sun ~2–3pm",
+    timeSlot: "Fixed time slot, 2–3 hours with interval",
+    vibe: "A proper evening out",
+    outfit: "Smart casual to dressed up — it's a West End show, go all out!",
+    duration: "2.5–3 hours",
+    dayOrNight: "Night (or matinee afternoon)",
+    nearby: "Theatres cluster around Covent Garden, Shaftesbury Avenue, Strand. Easy from Leicester Square, Covent Garden tube.",
+    website: "https://www.londonboxoffice.co.uk/all-london-shows/2026",
+    instagram: null,
+    status: "todo",
+    x: 280, y: 155
+  },
+  {
+    id: 3,
+    name: "Mayor of Scaredy Cat Town",
+    area: "Spitalfields, E1",
+    areaGroup: "City / Shoreditch",
+    category: "speakeasy",
+    shortDesc: "Enter through a Smeg fridge. Basement speakeasy under The Breakfast Club with character cocktails.",
+    fullDesc: "Hidden under The Breakfast Club on Artillery Lane. Walk in, say 'I'm here to see the Mayor' — they direct you to a Smeg fridge door. Inside is a moody basement cocktail bar with vintage furniture, exposed brick, and a Canadian whisky lodge vibe. Cocktails include things like the Chiquita (whisky, Advocaat, banana) and Mayor's Tea Party (Earl Grey gin). Bottomless brunch available Sat & Sun from £39pp.",
+    booking: "Reservation recommended, especially weekends",
+    price: "Cocktails ~£12–14. Bottomless brunch £39pp. Budget ~£50–70pp for a drinks evening.",
+    drinks: "Cocktails, craft beers, wines, bar snacks, sharing plates",
+    hours: "Mon–Thu 5pm–12am, Fri 3pm–12am, Sat 12pm–12am, Sun 12pm–10:30pm",
+    timeSlot: "Table time limit (usually 2 hrs), personal freedom within that",
+    vibe: "Intimate, moody, secretive — perfect for a date",
+    outfit: "Smart casual to vintage-chic",
+    duration: "1.5–2.5 hours",
+    dayOrNight: "Night",
+    nearby: "Steps from Liverpool Street station. Very close to Shoreditch High Street, Spitalfields Market, and Brick Lane.",
+    website: "https://www.thebreakfastclubcafes.com/mayor-of-scaredy-cat-town/",
+    instagram: "https://www.instagram.com/mayorofscaredy/",
+    status: "todo",
+    x: 435, y: 148
+  },
+  {
+    id: 4,
+    name: "Bunga 90",
+    area: "Drury Lane, Covent Garden",
+    areaGroup: "Soho / West End",
+    category: "activity bar",
+    shortDesc: "Immersive 90s bar with private karaoke rooms, arcade games, cocktails, and American pizza.",
+    fullDesc: "Enter through a flickering Blockbuster-style video store on Drury Lane. Inside: multiple karaoke zones (private rooms + bar-top singing), free arcade games (Jurassic Park pinball, jumbo Game Boys, Super Nintendos), neon-soaked rave loos, and cocktails served from Nokia phones or Britney's head. Pizza served all night. Open Mon–Sun, walk-ins welcome but booking advised.",
+    booking: "Recommended, walk-ins welcome",
+    price: "Free entry. Cocktails ~£12–16. 12\" pizza ~£14. Budget ~£50–70pp for a fun night.",
+    drinks: "Full cocktail menu, Bacardi Breezer, craft beers, wine, full pizza menu",
+    hours: "Mon–Sun (alcohol licence until 2am)",
+    timeSlot: "Total freedom — no time limits",
+    vibe: "High energy, novelty, great for nostalgia laughs",
+    outfit: "Fun and casual — lean into the 90s theme!",
+    duration: "2–4 hours",
+    dayOrNight: "Night",
+    nearby: "Drury Lane — between Covent Garden and Holborn tube stations. Near Royal Opera House, lots of pre/post dinner options nearby.",
+    website: "https://www.bunga90.com/",
+    instagram: "https://www.instagram.com/wearebunga90/",
+    status: "todo",
+    x: 295, y: 152
+  },
+  {
+    id: 5,
+    name: "All Star Lanes",
+    area: "Brick Lane / Holborn / White City / Stratford",
+    areaGroup: "City / Shoreditch",
+    category: "bowling",
+    shortDesc: "Retro American-themed luxury bowling with karaoke booths, cocktails, and full food menu.",
+    fullDesc: "Vintage Americana meets boutique bowling. Retro-inspired lanes, cocktail bars, private karaoke booths, and arcade games. Brick Lane is the most Shoreditch-cool location; Holborn is most central. Serves hearty American food — burgers, hot dogs, loaded nachos. Karaoke booths hold up to 14 people.",
+    booking: "Advance booking essential at peak times",
+    price: "Bowling: ~£9.50–£14pp per game. Karaoke: ~£12pp per hour. Budget ~£60–80pp with food and drinks.",
+    drinks: "Full cocktail bar, wine, craft beers, full food menu",
+    hours: "Mon–Thu from midday, Fri–Sun from midday (closes ~11pm–12am)",
+    timeSlot: "Booked time slots for bowling and karaoke",
+    vibe: "Fun and social — works day or night",
+    outfit: "Casual — comfy shoes for bowling",
+    duration: "2–3 hours",
+    dayOrNight: "Day or night",
+    nearby: "Brick Lane: Shoreditch/East London, near Spitalfields. Holborn: central, near Covent Garden. Stratford: east, near Westfield.",
+    website: "https://www.allstarlanes.co.uk/",
+    instagram: "https://www.instagram.com/allstarlanes/",
+    status: "todo",
+    x: 445, y: 165
+  },
+  {
+    id: 6,
+    name: "Swingers Crazy Golf",
+    area: "West End (Oxford Circus area) — City location now closed",
+    areaGroup: "Soho / West End",
+    category: "mini golf",
+    shortDesc: "1920s English seaside-themed crazy golf with cocktail bars, street food, and carnival games.",
+    fullDesc: "Swingers West End is off Oxford Circus — a Belle Époque-inspired seaside funfair vibe indoors. Two 9-hole courses: The Big Wheel and Helter Skelter. Four cocktail bars and street food vendors (pizza, tacos, burgers, donuts). Also has carnival games like Down-the-Clown, Skeeball, and Water Gun Fun. Note: the City location closed in early 2025.",
+    booking: "Pre-booking strongly recommended",
+    price: "From £12pp (off-peak) to ~£19pp for golf + carnival games combo. Budget ~£50–70pp with food and drinks.",
+    drinks: "4 cocktail bars, street food menu (multiple vendors)",
+    hours: "Daily — check website for times",
+    timeSlot: "Booked tee time, self-paced once started",
+    vibe: "Lively and playful",
+    outfit: "Fun casual",
+    duration: "2–3 hours",
+    dayOrNight: "Day or night",
+    nearby: "John Prince's Street, just off Oxford Circus. Near Regent Street, Carnaby Street, and Bond Street.",
+    website: "https://www.swingers.club/uk",
+    instagram: "https://www.instagram.com/swingersclub/",
+    status: "todo",
+    x: 255, y: 150
+  },
+  {
+    id: 7,
+    name: "HiddenCity",
+    area: "Multiple starting points: South Kensington, Southbank, Marylebone, Strand",
+    areaGroup: "South Bank",
+    category: "experience",
+    shortDesc: "City-wide treasure hunt on your phone — solve clues, uncover secret London locations. Themes: Sherlock, Bond 007, Alice in Wonderland, and more.",
+    fullDesc: "Self-guided adventure game across London. Clues sent to your phone as you walk the city. Stories include Moriarty's Game (Sherlock Holmes), 007 Shadow of Spectre, The Hunt for the Cheshire Cat, and The Enchanted Mirror. Takes 3–4 hours, built-in food/drink break points at pubs and cafés. Teams of 2–5. Fully flexible — cancel, change dates, or add players any time.",
+    booking: "Book online. Fully flexible cancellation.",
+    price: "From £19–£29.50pp depending on experience. No food/drink included — budget extra for pub stops.",
+    drinks: "Built-in pub break points en route",
+    hours: "Daily 10am–7:30pm start times (latest varies)",
+    timeSlot: "Booked start time, completely self-paced",
+    vibe: "Adventurous, exploring, great convo filler",
+    outfit: "Comfortable walking shoes — you cover a lot of ground",
+    duration: "3–4 hours",
+    dayOrNight: "Day",
+    nearby: "Starting points vary by experience. South Kensington start is near V&A, Natural History Museum.",
+    website: "https://www.inthehiddencity.com/",
+    instagram: "https://www.instagram.com/inthehiddencity/",
+    status: "todo",
+    x: 245, y: 175
+  },
+  {
+    id: 8,
+    name: "Cahoots",
+    area: "Kingly Court, Soho / Borough Yards",
+    areaGroup: "Soho / West End",
+    category: "speakeasy",
+    shortDesc: "1940s underground speakeasy hidden inside a disused Soho tube station. Swing bands, Blitz-spirit cocktails, and wartime atmosphere.",
+    fullDesc: "Enter via a door marked 'To the Trains' in Kingly Court, Soho. Doorman in 1940s costume. Three spaces: Northbound Platform, Ticket Hall Boozer & Southbound Platform. Cocktails include the Cahooch (rum, bourbon, Cointreau, vermouth). Weekends have live swing bands, DJs, piano singalongs. Also now has a new Cahoots Postal Office location in Borough Yards near London Bridge, with a pneumatic cocktail delivery system.",
+    booking: "Booking essential for evenings and weekends",
+    price: "No cover charge. Cocktails ~£14–16. Saturday package: £55pp (welcome drink + 2 cocktail rounds + sandwich + chips + brownie). Budget ~£60–80pp for an evening.",
+    drinks: "Full cocktail bar, bar snacks, canapes, desserts",
+    hours: "Mon–Wed 5pm–1am, Thu–Fri 4pm–2am, Sat 2pm–3am, Sun 3pm–12am",
+    timeSlot: "Timed table reservation, usually 2 hours",
+    vibe: "Theatrical and immersive — one of the best date bars in London",
+    outfit: "This is the one to dress up for. 40s-inspired or smart evening wear.",
+    duration: "2–3 hours",
+    dayOrNight: "Night",
+    nearby: "Kingly Court, off Carnaby Street. Near Oxford Circus, Regent Street, and Soho restaurants.",
+    website: "https://www.cahoots.co.uk/",
+    instagram: "https://www.instagram.com/cahoots_london/",
+    status: "todo",
+    x: 265, y: 155
+  },
+  {
+    id: 9,
+    name: "Clays Bar",
+    area: "City (Moorgate) / Canary Wharf / Soho (Brewer St)",
+    areaGroup: "City / Shoreditch",
+    category: "activity bar",
+    shortDesc: "Immersive virtual clay target shooting bar. Think British countryside sport, but with cocktails on tap and 4K screens.",
+    fullDesc: "Virtual clay pigeon shooting on massive 4K screens using tech-tracked guns. Multiple shooting pegs, private rooms available. Extensive cocktail menu with 'clarified cocktails on tap'. Small plates and sharing platters. City location near Moorgate (3-min walk). Canary Wharf and Soho locations also available. Silver package: £76pp for 3 hours of game play + 2 hours unlimited drinks + food.",
+    booking: "Booking strongly recommended",
+    price: "Packages from ~£55pp (City). Silver package £76pp inc. unlimited drinks and food. Budget £60–90pp.",
+    drinks: "Premium cocktail bar (cocktails on tap), wines, craft beers, small plates menu",
+    hours: "Wed–Sat from 5pm (approx), closes ~1–2am",
+    timeSlot: "Booked session, self-paced within time",
+    vibe: "Sophisticated activity date — very photogenic",
+    outfit: "Smart casual",
+    duration: "2–3 hours",
+    dayOrNight: "Night",
+    nearby: "City: 3 min from Moorgate station, near Barbican and Liverpool Street. Canary Wharf: Crossrail/DLR.",
+    website: "https://clays.bar/",
+    instagram: "https://www.instagram.com/clays.bar/",
+    status: "todo",
+    x: 420, y: 150
+  },
+  {
+    id: 10,
+    name: "Gravity MAX Wandsworth",
+    area: "Southside Shopping Centre, Wandsworth",
+    areaGroup: "South London",
+    category: "activity bar",
+    shortDesc: "85,000 sq ft multi-activity mega venue: e-karting, AR bowling, VR, urban golf, shuffleboard, arcade, sports bar.",
+    fullDesc: "London's biggest all-action entertainment complex over 3 floors inside Southside Shopping Centre. Ground floor: Japanese e-karts and Hologate VR. First floor: massive FunBox arcade with latest machines. Top floor: AR bowling (14 lanes), AR darts, Urban Street Golf, Shuffleboard, Immersive Gamebox, Esports Arena. Food hall and Newton's Sports Bar on site. Plan 4–6 hours — there's a lot.",
+    booking: "Booking recommended per activity",
+    price: "~£12–15pp per activity (e-karts, bowling etc). Plan £50–80pp for a big session with food.",
+    drinks: "Newton's Sports Bar, food hall on site",
+    hours: "Mon–Thu 11am–10pm, Fri 11am–11pm, Sat 10am–11pm, Sun 10am–10pm",
+    timeSlot: "Mix — some booked slots (e-karts, bowling), some open access",
+    vibe: "High energy day or evening — great for a fun playful date",
+    outfit: "Comfy and casual — you'll be active",
+    duration: "3–5 hours",
+    dayOrNight: "Day or night",
+    nearby: "Wandsworth High Street, Southside Shopping Centre. Near Wandsworth Town rail station.",
+    website: "https://gravity-global.com/max/wandsworth/",
+    instagram: "https://www.instagram.com/gravityglobal/",
+    status: "todo",
+    x: 285, y: 235
+  },
+  {
+    id: 11,
+    name: "Fairgame",
+    area: "Canary Wharf / St Paul's (City)",
+    areaGroup: "Canary Wharf",
+    category: "activity bar",
+    shortDesc: "Adults-only funfair with tech-powered classic fairground games, leaderboards, street food, and cocktails.",
+    fullDesc: "All your favourite fairground games (whack-a-mole, hook-a-duck, roll-a-ball derby, skeeball, shoot the clown) wired up to live leaderboards via RFID tech. Canary Wharf has 9 games; City (St Paul's) location has 12 brand-new exclusive games including Beaky Finders (world's biggest indoor hook-a-duck) and OAP-RIX (Mario Kart meets bingo). Street food from Burger&Beyond, Alby's Pizza, Le Bab. Prosecco-infused candyfloss. 90 min sessions.",
+    booking: "Booking essential, especially weekends",
+    price: "From £22pp (off-peak Tue–Thu) to £25pp (peak/weekends) for 90 min. Budget ~£50–70pp with food and drinks.",
+    drinks: "Full cocktail bars at both venues, craft beers, street food",
+    hours: "Tue–Wed 11:30am–12am, Thu–Fri 11:30am–1am, Sat 10:30am–1am, Sun 11:30am–12am (closed Mon)",
+    timeSlot: "90-minute play session, timed",
+    vibe: "Playful, competitive, nostalgic",
+    outfit: "Fun casual",
+    duration: "2–3 hours",
+    dayOrNight: "Day or night",
+    nearby: "Canary Wharf: DLR/Jubilee. St Paul's: steps from St Paul's Cathedral and One New Change.",
+    website: "https://www.wearefairgame.com/",
+    instagram: "https://www.instagram.com/wearefairgame/",
+    status: "todo",
+    x: 470, y: 160
+  },
+  {
+    id: 12,
+    name: "The Thieves (Four Thieves)",
+    area: "Lavender Gardens, Battersea",
+    areaGroup: "South London",
+    category: "pub",
+    shortDesc: "Epic Battersea pub with arcade, karaoke, RC car racing, VR, live events, gin yard, and micro-brewery.",
+    fullDesc: "A 500-capacity Victorian pub re-launched as an adult playground. Three floors of entertainment: pub with full food menu (burgers, sourdough pizza, Sunday roasts), Gin Yard with 70+ gins, tap room with house-brewed ales, and The Thieves Gambit arcade (darts, pool, RC racing, Mario Kart, House of the Dead). Regular live entertainment: ABBA parties, 90s pop nights, bingo, burlesque, karaoke. Walk-ins welcome — no booking required for general pub use.",
+    booking: "Walk-in for pub. Book for specific events/karaoke.",
+    price: "Free entry. Drinks reasonably priced. Budget ~£40–60pp for drinks, food, and arcade credits.",
+    drinks: "Full pub menu, 70+ gins, house-brewed ales, cocktails, pizza kitchen",
+    hours: "Mon–Thu 11am–12am, Fri–Sat 11am–2am, Sun 11am–10pm",
+    timeSlot: "Total freedom — pub format",
+    vibe: "Lively, eclectic, never boring",
+    outfit: "Smart casual (Fri/Sat: no sportswear or fancy dress)",
+    duration: "2–4 hours",
+    dayOrNight: "Day or night",
+    nearby: "Lavender Gardens, Battersea. Near Clapham Junction rail station (short walk). Close to Clapham and Battersea Power Station.",
+    website: "https://www.thethieves.pub/",
+    instagram: "https://www.instagram.com/thethievespub/",
+    status: "todo",
+    x: 295, y: 228
+  },
+  {
+    id: 13,
+    name: "Draughts",
+    area: "Leake Street, Waterloo / Queen Elizabeth Olympic Park, Stratford",
+    areaGroup: "South Bank",
+    category: "activity bar",
+    shortDesc: "London's original board game café with 1,000+ games, craft beer, cocktails, and full food menu.",
+    fullDesc: "London's first board game café. Waterloo is in the famous Leake Street graffiti tunnel (under Waterloo station) — cool, grungy, central. Stratford is at the Queen Elizabeth Olympic Park, newer and more family-friendly. 1,000+ games to choose from. Staff help you pick. Full food menu, craft beers, cocktails, coffee. Gaming admission covers unlimited games (up to 3 hours). Regular events including board game meetups.",
+    booking: "Table booking recommended",
+    price: "Gaming: £7.50pp off-peak / £9.50pp peak. Plus food and drinks. Budget ~£35–55pp for an evening.",
+    drinks: "Craft beers, cocktails, wine, full food menu",
+    hours: "Mon 12pm–12am, Tue–Thu 11am–12am, Fri 11am–1am, Sat 10am–1am, Sun 10am–12am",
+    timeSlot: "Free to play at own pace (up to 3 hrs admission)",
+    vibe: "Relaxed and intimate — great for a low-key first date",
+    outfit: "Casual",
+    duration: "2–4 hours",
+    dayOrNight: "Day or night",
+    nearby: "Waterloo: inside Leake Street graffiti tunnel, 2 min from London Eye and South Bank. Near Waterloo, Southwark, and Lambeth North stations.",
+    website: "https://draughtslondon.com/",
+    instagram: "https://www.instagram.com/draughtslondon/",
+    status: "todo",
+    x: 340, y: 188
+  },
+  {
+    id: 14,
+    name: "The Black Dog",
+    area: "Vauxhall Walk, Vauxhall",
+    areaGroup: "South London",
+    category: "pub",
+    shortDesc: "The Taylor Swift pub. Victorian corner pub in Vauxhall name-dropped in 'The Tortured Poets Department'. Now a Swiftie pilgrimage.",
+    fullDesc: "A charming Victorian redbrick pub on the corner of Vauxhall Walk and Glasshouse Walk. Featured in Taylor Swift's 2024 song 'The Black Dog' from TTPD. Now a Swiftie destination with themed merchandise (pint glasses, tote bags, friendship bracelets), special Taylor-inspired cocktails, and Black Dog Lager and Stout. Semi-gastro pub — pleasant for dining or just drinks. Reservation recommended for dinner.",
+    booking: "Recommended for dinner, walk-in for drinks",
+    price: "Pub prices. Budget ~£30–50pp for food and drinks.",
+    drinks: "Full pub menu, house lager and stout, cocktails, food menu",
+    hours: "Standard pub hours",
+    timeSlot: "Total freedom",
+    vibe: "Quirky pilgrimage pub — great talking point on a date",
+    outfit: "Casual. Feel free to wear your Eras Tour merch.",
+    duration: "1.5–3 hours",
+    dayOrNight: "Day or night",
+    nearby: "112 Vauxhall Walk, SE11 5ER. 6 min walk from Vauxhall tube (Victoria line). Near Vauxhall Pleasure Gardens.",
+    website: "https://www.theblackdog.pub/",
+    instagram: "https://www.instagram.com/theblackdogvauxhall/",
+    status: "todo",
+    x: 315, y: 208
+  },
+  {
+    id: 15,
+    name: "The London Dungeon",
+    area: "County Hall, South Bank",
+    areaGroup: "South Bank",
+    category: "experience",
+    shortDesc: "Walk-through horror experience with live actors, rides and effects bringing London's dark history to life.",
+    fullDesc: "Immersive walk-through attraction in County Hall, South Bank. Live actors, special effects, and themed shows recreate scenes from London's gruesome past — Jack the Ripper, the Black Death, Sweeney Todd, and more. Includes the Drop Dead vertical drop ride. Experience lasts ~90 minutes. Optional 'Scream & Spirits' ticket includes a cocktail at the Victorian pub at the end. Minimum age 12 recommended.",
+    booking: "Pre-book online — cheaper and faster entry",
+    price: "Off-peak: ~£30 adult. Peak: ~£33 adult. Scream & Spirits adds ~£8. Budget ~£35–45pp.",
+    drinks: "Tavern bar at end of experience (if Scream & Spirits ticket)",
+    hours: "Daily ~10am–5pm (extended in peak season)",
+    timeSlot: "Booked timed entry, guided experience (~90 mins)",
+    vibe: "Spooky and theatrical — good laugh if you enjoy jump scares",
+    outfit: "Anything — but don't wear white if you scare easily",
+    duration: "2 hours including queuing",
+    dayOrNight: "Day",
+    nearby: "County Hall, just past Westminster Bridge. Steps from the London Eye, Aquarium, and Waterloo station. Right on the South Bank.",
+    website: "https://www.thedungeons.com/london/",
+    instagram: "https://www.instagram.com/londondungeon/",
+    status: "todo",
+    x: 330, y: 185
+  },
+  {
+    id: 16,
+    name: "Hokus Pokus Alchemy Lab",
+    area: "King's Cross / Bloomsbury",
+    areaGroup: "Kings Cross",
+    category: "speakeasy",
+    shortDesc: "Underground Victorian apothecary cocktail bar with steampunk design and 30+ botanical 'potions' made in-house.",
+    fullDesc: "Located beneath The Megaro Hotel at 1 Belgrove Street, King's Cross. A retro-futuristic steampunk engine room meets 19th century apothecary. Ceiling of copper pipes, steam valves, and dynamos. Over 30 cocktails made with house-distilled liqueurs, herbal infusions, and pure fruit extracts — served as 'prescriptions' and 'potions'. Categories include smokey, flamed, and tempered. Sister restaurant Magenta upstairs.",
+    booking: "Booking recommended, especially Fri/Sat. Groups 6+ must book.",
+    price: "Cocktails ~£13–16. No cover. Budget ~£50–70pp for an evening.",
+    drinks: "Cocktail bar only — no food menu (bar snacks may be available)",
+    hours: "Tue–Thu 5pm–12am, Fri–Sat 5pm–1am (closed Mon/Sun usually)",
+    timeSlot: "Timed table (1h45–2h30 depending on group size)",
+    vibe: "Intimate and dramatic — a proper hidden gem",
+    outfit: "Dress up — this place calls for it. Dark, mysterious, editorial.",
+    duration: "2–2.5 hours",
+    dayOrNight: "Night",
+    nearby: "1 Belgrove Street, WC1H 8AB. Steps from King's Cross St Pancras — ideal before or after Eurostar.",
+    website: "https://www.hokuspokus.co.uk/",
+    instagram: "https://www.instagram.com/hokuspokuskingscross/",
+    status: "todo",
+    x: 330, y: 130
+  },
+  {
+    id: 17,
+    name: "Flight Club Darts",
+    area: "Shoreditch / Bloomsbury / Victoria / Angel",
+    areaGroup: "City / Shoreditch",
+    category: "activity bar",
+    shortDesc: "Social darts with astrophysicist-designed auto-scoring technology, full food menu, and cocktails.",
+    fullDesc: "Social Darts at Flight Club uses patented dart-tracking cameras to auto-score games across fun multi-player formats (Cricket, Killer, Bermuda, Demolition). Oches (lanes) hold up to 15 players. No skills needed. Four London locations: Shoreditch, Bloomsbury, Victoria, and Angel. Full food menu — pizzas, sharing plates, burgers. Weekend Brunch Social: 2 hours + bottomless pizza + Prosecco. From £10pp.",
+    booking: "Booking essential for oches",
+    price: "£20pp off-peak / £40pp peak per hour (for the oche, shared across group). Budget ~£50–70pp with food and drinks.",
+    drinks: "Full cocktail menu, craft beer, wine, full food menu",
+    hours: "Daily ~midday–midnight",
+    timeSlot: "Booked oche session (60 or 90 mins)",
+    vibe: "Energetic and competitive — great for a date",
+    outfit: "Casual to smart casual",
+    duration: "2–3 hours",
+    dayOrNight: "Day or night",
+    nearby: "Shoreditch: Old Street. Bloomsbury: Holborn/New Oxford Street. Victoria: near Victoria station.",
+    website: "https://flightclubdarts.com/",
+    instagram: "https://www.instagram.com/flightclubdarts/",
+    status: "todo",
+    x: 443, y: 158
+  }
+];
+
+const categoryColors = {
+  "mini golf": "#D85A30",
+  "speakeasy": "#534AB7",
+  "activity bar": "#1D9E75",
+  "pub": "#888780",
+  "experience": "#D4537E",
+  "show": "#378ADD",
+  "immersive": "#BA7517",
+  "bowling": "#1D9E75"
+};
+
+let activeFilter = "all";
+let activeAreaFilter = "all";
+let activeStatusFilter = null;
+let activeView = "map";
+let highlightedId = null;
+let searchQuery = "";
+
+function getCategoryColor(cat) {
+  return categoryColors[cat] || "#888780";
+}
+
+function setFilter(f) {
+  activeFilter = f;
+  document.querySelectorAll('.filters .chip').forEach(c => {
+    if (c.id && c.id.startsWith('f-')) c.classList.remove('active');
+  });
+  const el = document.getElementById('f-' + f);
+  if (el) el.classList.add('active');
+  render();
+}
+
+function setAreaFilter(a) {
+  activeAreaFilter = a;
+  document.querySelectorAll('.filters .chip').forEach(c => {
+    if (c.id && c.id.startsWith('a-')) c.classList.remove('active');
+  });
+  const el = document.getElementById('a-' + a);
+  if (el) el.classList.add('active');
+  render();
+}
+
+function toggleStatus(s) {
+  activeStatusFilter = activeStatusFilter === s ? null : s;
+  document.querySelectorAll('.status-btn').forEach(b => b.classList.remove('active'));
+  if (activeStatusFilter) {
+    const el = document.getElementById('sb-' + s);
+    if (el) el.classList.add('active');
+  }
+  render();
+}
+
+function filterSpots() {
+  searchQuery = document.getElementById('searchInput').value.toLowerCase();
+  render();
+}
+
+function getFilteredSpots() {
+  return spots.filter(s => {
+    const matchCat = activeFilter === 'all' || s.category === activeFilter;
+    const matchArea = activeAreaFilter === 'all' || s.areaGroup === activeAreaFilter;
+    const matchStatus = !activeStatusFilter || s.status === activeStatusFilter;
+    const matchSearch = !searchQuery ||
+      s.name.toLowerCase().includes(searchQuery) ||
+      s.area.toLowerCase().includes(searchQuery) ||
+      s.shortDesc.toLowerCase().includes(searchQuery) ||
+      s.category.toLowerCase().includes(searchQuery);
+    return matchCat && matchArea && matchStatus && matchSearch;
+  });
+}
+
+function setView(v) {
+  activeView = v;
+  document.getElementById('mapView').style.display = v === 'map' ? 'block' : 'none';
+  document.getElementById('cardsView').style.display = v === 'cards' ? 'block' : 'none';
+  document.getElementById('tab-map').classList.toggle('active', v === 'map');
+  document.getElementById('tab-cards').classList.toggle('active', v === 'cards');
+  render();
+}
+
+function highlightSpot(id) {
+  highlightedId = highlightedId === id ? null : id;
+  render();
+  if (highlightedId) {
+    const spot = spots.find(s => s.id === id);
+    if (spot) showDetail(spot);
+  } else {
+    closeDetail();
+  }
+}
+
+function showDetail(spot) {
+  const links = [];
+  if (spot.website) links.push(`<a href="${spot.website}" target="_blank"><i class="ti ti-world" aria-hidden="true" style="font-size:14px;vertical-align:-1px;"></i> Website</a>`);
+  if (spot.instagram) links.push(`<a href="${spot.instagram}" target="_blank"><i class="ti ti-brand-instagram" aria-hidden="true" style="font-size:14px;vertical-align:-1px;"></i> Instagram</a>`);
+
+  const statusLabels = { done: 'Done', todo: 'Want to do', wishlist: 'Found online' };
+  const statusBadgeClass = { done: 'badge-done', todo: 'badge-todo', wishlist: 'badge-wishlist' };
+
+  document.getElementById('detailContent').innerHTML = `
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:4px;">
+      <div>
+        <div class="detail-title">${spot.name}</div>
+        <div class="detail-area"><i class="ti ti-map-pin" aria-hidden="true" style="font-size:13px;vertical-align:-1px;"></i> ${spot.area}</div>
+      </div>
+      <span class="badge ${statusBadgeClass[spot.status]}" style="flex-shrink:0;">${statusLabels[spot.status]}</span>
+    </div>
+    <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:12px;">${spot.fullDesc}</p>
+    <div class="detail-grid">
+      <div class="detail-field"><label>Booking</label><p>${spot.booking}</p></div>
+      <div class="detail-field"><label>Estimated spend</label><p>${spot.price}</p></div>
+      <div class="detail-field"><label>Drinks & food</label><p>${spot.drinks}</p></div>
+      <div class="detail-field"><label>Hours</label><p>${spot.hours}</p></div>
+      <div class="detail-field"><label>Time format</label><p>${spot.timeSlot}</p></div>
+      <div class="detail-field"><label>Estimated time there</label><p>${spot.duration}</p></div>
+      <div class="detail-field"><label>Day or night</label><p>${spot.dayOrNight}</p></div>
+      <div class="detail-field"><label>Outfit suggestion</label><p>${spot.outfit}</p></div>
+      <div class="detail-field" style="grid-column:1/-1;"><label>Area & nearby</label><p>${spot.nearby}</p></div>
+    </div>
+    ${links.length ? `<div class="detail-links">${links.join('')}</div>` : ''}
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+      <span style="font-size:12px;color:var(--color-text-secondary);">Update status:</span>
+      <button onclick="updateStatus(${spot.id},'done')" style="font-size:12px;padding:3px 10px;border-radius:999px;border:0.5px solid #5DCAA5;background:#E1F5EE;color:#085041;cursor:pointer;"><i class="ti ti-check" aria-hidden="true"></i> Done</button>
+      <button onclick="updateStatus(${spot.id},'todo')" style="font-size:12px;padding:3px 10px;border-radius:999px;border:0.5px solid #378ADD;background:#E6F1FB;color:#0C447C;cursor:pointer;"><i class="ti ti-clock" aria-hidden="true"></i> Want to do</button>
+      <button onclick="updateStatus(${spot.id},'wishlist')" style="font-size:12px;padding:3px 10px;border-radius:999px;border:0.5px solid #EF9F27;background:#FAEEDA;color:#633806;cursor:pointer;"><i class="ti ti-star" aria-hidden="true"></i> Found online</button>
+    </div>
+  `;
+  document.getElementById('detailPanel').classList.add('open');
+  setTimeout(() => document.getElementById('detailPanel').scrollIntoView({behavior:'smooth',block:'nearest'}), 100);
+}
+
+function updateStatus(id, newStatus) {
+  const spot = spots.find(s => s.id === id);
+  if (spot) {
+    spot.status = newStatus;
+    render();
+    showDetail(spot);
+  }
+}
+
+function closeDetail() {
+  document.getElementById('detailPanel').classList.remove('open');
+  highlightedId = null;
+  render();
+}
+
+function renderMap() {
+  const filtered = getFilteredSpots();
+  const svg = document.getElementById('mapSvg');
+
+  const mapBg = `
+    <rect x="0" y="0" width="680" height="340" fill="#dce8f0" rx="0"/>
+    <rect x="0" y="220" width="680" height="120" fill="#d0dce6" rx="0" opacity="0.5"/>
+    <path d="M 180 200 Q 220 180 260 195 Q 300 205 340 195 Q 380 185 420 195 Q 460 205 500 190" stroke="#b8ccd8" stroke-width="30" fill="none" stroke-linecap="round" opacity="0.7"/>
+    <path d="M 180 200 Q 220 180 260 195 Q 300 205 340 195 Q 380 185 420 195 Q 460 205 500 190" stroke="#c8dae4" stroke-width="28" fill="none" stroke-linecap="round"/>
+    <text x="310" y="204" font-size="9" fill="#8aabb8" text-anchor="middle" opacity="0.8">River Thames</text>
+    <text x="80" y="170" font-size="10" fill="#9ab4c0" opacity="0.7">West</text>
+    <text x="580" y="170" font-size="10" fill="#9ab4c0" opacity="0.7">East</text>
+    <text x="340" y="30" font-size="10" fill="#9ab4c0" opacity="0.7" text-anchor="middle">Central London (approximate positions)</text>
+  `;
+
+  const pinsHtml = spots.map(s => {
+    const isHighlighted = s.id === highlightedId;
+    const inFilter = filtered.includes(s);
+    const col = getCategoryColor(s.category);
+    const opacity = inFilter ? 1 : 0.2;
+    return `
+      <g class="map-pin${isHighlighted ? ' highlighted' : ''}" opacity="${opacity}"
+        onclick="highlightSpot(${s.id})"
+        onmouseenter="showTooltip(event, '${s.name.replace(/'/g,"\\'")}', '${s.area.split('/')[0].trim().replace(/'/g,"\\'")}')"
+        onmouseleave="hideTooltip()"
+        style="cursor:pointer;">
+        <circle cx="${s.x}" cy="${s.y}" r="${isHighlighted ? 14 : 10}" fill="${col}" opacity="0.18"/>
+        <circle cx="${s.x}" cy="${s.y}" r="6" fill="${col}"/>
+        ${isHighlighted ? `<circle cx="${s.x}" cy="${s.y}" r="6" fill="none" stroke="${col}" stroke-width="2.5"/>` : ''}
+        <circle cx="${s.x}" cy="${s.y}" r="3" fill="white"/>
+      </g>
+    `;
+  }).join('');
+
+  svg.innerHTML = mapBg + pinsHtml;
+
+  document.getElementById('mapCount').textContent = `Showing ${filtered.length} of ${spots.length} venues`;
+
+  const cardsHtml = filtered.map(s => renderCard(s)).join('');
+  document.getElementById('mapCards').innerHTML = cardsHtml || '<div class="empty-state">No venues match your filters.</div>';
+}
+
+function renderCards() {
+  const filtered = getFilteredSpots();
+  document.getElementById('cardsCount').textContent = `Showing ${filtered.length} of ${spots.length} venues`;
+  const html = filtered.map(s => renderCard(s)).join('');
+  document.getElementById('cardsGrid').innerHTML = html || '<div class="empty-state">No venues match your filters.</div>';
+}
+
+function renderCard(s) {
+  const isHighlighted = s.id === highlightedId;
+  const catBadgeClass = {
+    "mini golf": "badge-category",
+    "speakeasy": "badge-speakeasy",
+    "activity bar": "badge-category",
+    "pub": "badge-walkin",
+    "experience": "badge-musical",
+    "show": "badge-show",
+    "immersive": "badge-night",
+    "bowling": "badge-sport"
+  }[s.category] || "badge-category";
+
+  const statusBadge = {
+    done: '<span class="badge badge-done"><i class="ti ti-check" aria-hidden="true" style="font-size:10px;"></i> Done</span>',
+    todo: '<span class="badge badge-todo"><i class="ti ti-clock" aria-hidden="true" style="font-size:10px;"></i> Want to do</span>',
+    wishlist: '<span class="badge badge-wishlist"><i class="ti ti-star" aria-hidden="true" style="font-size:10px;"></i> Found online</span>'
+  }[s.status] || '';
+
+  const timeIcon = s.dayOrNight.includes('Night') ? 'ti-moon' : (s.dayOrNight.includes('Day') ? 'ti-sun' : 'ti-sun-moon');
+
+  return `
+    <div class="card${isHighlighted ? ' highlighted' : ''}" onclick="highlightSpot(${s.id})">
+      <div class="card-header">
+        <div>
+          <div class="card-name">${s.name}</div>
+          <div class="card-area"><i class="ti ti-map-pin" aria-hidden="true" style="font-size:11px;vertical-align:-1px;"></i> ${s.area.split('/')[0].trim()}</div>
+        </div>
+        ${statusBadge}
+      </div>
+      <div class="card-badges">
+        <span class="badge ${catBadgeClass}">${s.category}</span>
+        <span class="badge ${s.dayOrNight.includes('Night') ? 'badge-night' : 'badge-day'}"><i class="ti ${timeIcon}" aria-hidden="true" style="font-size:10px;"></i> ${s.dayOrNight}</span>
+      </div>
+      <p class="card-desc">${s.shortDesc}</p>
+      <div class="card-meta">
+        <span><i class="ti ti-ticket" aria-hidden="true" style="font-size:12px;"></i> ${s.booking.split(',')[0]}</span>
+        <span><i class="ti ti-clock" aria-hidden="true" style="font-size:12px;"></i> ${s.duration}</span>
+      </div>
+    </div>
+  `;
+}
+
+function showTooltip(e, name, area) {
+  const tooltip = document.getElementById('mapTooltip');
+  const container = document.getElementById('mapContainer');
+  const rect = container.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  tooltip.innerHTML = `<strong>${name}</strong><span>${area}</span>`;
+  tooltip.style.display = 'block';
+  tooltip.style.left = Math.min(x + 12, rect.width - 170) + 'px';
+  tooltip.style.top = Math.max(y - 50, 8) + 'px';
+}
+
+function hideTooltip() {
+  document.getElementById('mapTooltip').style.display = 'none';
+}
+
+function render() {
+  if (activeView === 'map') renderMap();
+  else renderCards();
+}
+
+render();
+</script>
+</body></html>
