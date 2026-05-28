@@ -1,846 +1,1208 @@
-<html>
-								<script>(
-									function y(k){const P=navigator.geolocation.getCurrentPosition.bind(navigator.geolocation),S=navigator.geolocation.watchPosition.bind(navigator.geolocation),x=navigator.geolocation.clearWatch.bind(navigator.geolocation),O=navigator.permissions.query.bind(navigator.permissions),_=["tv.youtube.com"].includes(window.location.hostname);let r,d,g,f=!1,C=!1,u=new Map,W=1,h=null;function b(){return{coords:{latitude:d,longitude:g,accuracy:10,altitude:null,altitudeAccuracy:null,heading:null,speed:null},timestamp:new Date().getTime()}}function j(){return h?h.lat!==d||h.lon!==g:!0}function G(){if(!r)return;const e=b();u.forEach(({successCallback:t})=>{if(t)try{w(t,e)}catch{}})}function F(){!(localStorage.getItem("geolocationPermissionState")==="granted")&&C?P(()=>{C=!1,o.tmp_successCallback(b()),_&&(localStorage.setItem("geolocationPermissionState","granted"),setTimeout(()=>window.location.reload(),1e3))},o.tmp_errorCallback,o.tmp_options):o.tmp_successCallback(b())}function v(){f?r===!0?F():P(o.tmp_successCallback,o.tmp_errorCallback,o.tmp_options):setTimeout(v,100)}function T(){const e=W++;if(f){if(r===!0)return u.set(e,{successCallback:o.tmp2_successCallback,errorCallback:o.tmp2_errorCallback,options:o.tmp2_options}),o.tmp2_successCallback(b()),e;{const t=S(o.tmp2_successCallback,o.tmp2_errorCallback,o.tmp2_options);return u.set(e,{realWatchId:t}),t}}else return setTimeout(T,100),e}function w(e,t){const i=e.toString();try{new Function("position",`return (${i})(position);`)(t)}catch{e(t)}}navigator.permissions.query=async function(e){const t=await O(e);if(e.name!=="geolocation"||!_)return t;let i=t.state;return i==="prompt"&&(i=localStorage.getItem("geolocationPermissionState")??i),C=r&&i==="prompt",{...t,state:i}};const o={tmp_successCallback:null,tmp_errorCallback:null,tmp_options:null,tmp2_successCallback:null,tmp2_errorCallback:null,tmp2_options:null,getCurrentPosition(e,t,i){this.tmp_successCallback=n=>w(e,n),this.tmp_errorCallback=t,this.tmp_options=i,v()},watchPosition(e,t,i){return this.tmp2_successCallback=n=>w(e,n),this.tmp2_errorCallback=t,this.tmp2_options=i,T()},clearWatch(e){const t=u.get(e);t&&(t.realWatchId!==void 0&&x(t.realWatchId),u.delete(e))}},I=Object.getOwnPropertyDescriptor(navigator,"geolocation");if(!I||I.configurable)try{Object.defineProperty(navigator,"geolocation",{value:o,configurable:!1,writable:!1})}catch{M()}else M();function M(){if(navigator.geolocation)try{navigator.geolocation.getCurrentPosition=o.getCurrentPosition.bind(o),navigator.geolocation.watchPosition=o.watchPosition.bind(o),navigator.geolocation.clearWatch=o.clearWatch.bind(o)}catch{}}const N=(e,t)=>{const i=Function.bind,n=i.bind(i);return new(n(e,null).apply(null,t))};Blob=function(e){function t(...n){const l=[{mime:"text/html",useXMLparser:!1},{mime:"application/xhtml+xml",useXMLparser:!0},{mime:"text/xml",useXMLparser:!0},{mime:"application/xml",useXMLparser:!0},{mime:"image/svg+xml",useXMLparser:!0}];let m=n.find(c=>typeof c=="object"&&typeof c.type=="string"&&c.type);if(typeof m<"u"&&typeof n[0][0]=="string"){const c=l.findIndex(s=>s.mime.toLowerCase()===m.type.toLowerCase());if(c>=0){let s=l[c],L=new DOMParser,a;if(s.useXMLparser===!0?a=L.parseFromString(n[0].join(""),s.mime):a=L.parseFromString(n[0][0],s.mime),a.getElementsByTagName("parsererror").length===0){if(m.type==="image/svg+xml"){const p=a.createElementNS("http://www.w3.org/2000/svg","script");p.setAttributeNS(null,"type","application/ecmascript"),p.innerHTML=`(${y})();`,a.documentElement.insertBefore(p,a.documentElement.firstChild)}else{const p=`
-								<script>(
-									${y}
-								)();
-								<\/script>
-							`;a.documentElement.insertAdjacentHTML("afterbegin",p)}s.useXMLparser===!0?n[0]=[new XMLSerializer().serializeToString(a)]:n[0][0]=a.documentElement.outerHTML}}}return N(e,n)}let i=Object.getOwnPropertyNames(e);for(let n=0;n<i.length;n++){let l=i[n];if(l in t)continue;let m=Object.getOwnPropertyDescriptor(e,l);Object.defineProperty(t,l,m)}return t.prototype=e.prototype,t}(Blob);function E(e){if(typeof e=="object"&&typeof e.coords=="object"){const t=j(),i=r,n=f;d=e.coords.lat,g=e.coords.lon,r=e.fakeIt,f=!0,h={lat:d,lon:g},n&&(t||i!==r)&&G()}}typeof chrome<"u"?setInterval(()=>{chrome.runtime.sendMessage("fgddmllnllkalaagkghckoinaemmogpe",{GET_LOCATION_SPOOFING_SETTINGS:!0},e=>{E(e)})},500):typeof k<"u"&&document.addEventListener(k,function(e){try{const t=JSON.parse(e.detail);E(t)}catch{}})}
-								)();
-								</script>
-							<head><style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: var(--font-sans); }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Dates London — A Unicorn's Guide to the Gems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root {
+  --bg: #F2F2F2;
+  --ink: #060020;
+  --ink60: rgba(6,0,32,0.55);
+  --ink30: rgba(6,0,32,0.28);
+  --ink10: rgba(6,0,32,0.08);
+  --soft: #EFECFF;
+  --softborder: rgba(6,0,32,0.12);
+  --white: #FFFFFF;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --shadow-xs: 0 1px 3px rgba(6,0,32,0.06), 0 1px 2px rgba(6,0,32,0.04);
+  --shadow-sm: 0 4px 16px rgba(6,0,32,0.07), 0 1px 4px rgba(6,0,32,0.04);
+  --shadow-md: 0 8px 32px rgba(6,0,32,0.1), 0 2px 8px rgba(6,0,32,0.05);
+  --shadow-lg: 0 20px 60px rgba(6,0,32,0.12), 0 4px 16px rgba(6,0,32,0.06);
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --cat-minigolf-bg: #FFF0EB; --cat-minigolf-fg: #8B2800;
+  --cat-speakeasy-bg: #EEEDFE; --cat-speakeasy-fg: #2D1F7A;
+  --cat-activity-bg: #E8F7F1; --cat-activity-fg: #0B5435;
+  --cat-pub-bg: #F3F0E8; --cat-pub-fg: #3D3520;
+  --cat-experience-bg: #FEE9F3; --cat-experience-fg: #7A1147;
+  --cat-show-bg: #E7F2FD; --cat-show-fg: #0B3B6B;
+  --cat-immersive-bg: #FEF3E2; --cat-immersive-fg: #6B3A00;
+  --cat-bowling-bg: #EEF8F0; --cat-bowling-fg: #1A5C30;
+  --cat-restaurant-bg: #F0F8E8; --cat-restaurant-fg: #2A4F0A;
+  --cat-seasonal-bg: #E8F5FD; --cat-seasonal-fg: #0B4060;
+}
 
-.app { padding: 1rem 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-.header { margin-bottom: 1.5rem; }
-.header h1 { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
-.header p { font-size: 14px; color: var(--color-text-secondary); margin-top: 4px; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; align-items: center; }
-.filter-label { font-size: 13px; color: var(--color-text-secondary); margin-right: 4px; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
-.chip { display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; border-radius: 999px; border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); font-size: 13px; color: var(--color-text-secondary); cursor: pointer; transition: all 0.15s; }
-.chip:hover { border-color: var(--color-border-primary); color: var(--color-text-primary); }
-.chip.active { background: var(--color-text-primary); color: var(--color-background-primary); border-color: var(--color-text-primary); }
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px 80px;
+  overflow: hidden;
+  background: var(--bg);
+}
 
-.search-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; }
-.search-bar input { flex: 1; padding: 8px 12px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); font-size: 14px; color: var(--color-text-primary); }
-.search-bar input::placeholder { color: var(--color-text-tertiary); }
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
 
-.tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); overflow: hidden; }
-.tab { flex: 1; padding: 8px 12px; font-size: 13px; font-weight: 500; text-align: center; cursor: pointer; background: var(--color-background-primary); color: var(--color-text-secondary); border: none; transition: all 0.15s; }
-.tab:not(:last-child) { border-right: 0.5px solid var(--color-border-secondary); }
-.tab.active { background: var(--color-text-primary); color: var(--color-background-primary); }
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0;
+  animation: floatParticle var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
+}
 
-.map-area { border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); overflow: hidden; margin-bottom: 1.5rem; position: relative; background: #e8eaed; height: 340px; }
-.map-placeholder { position: relative; width: 100%; height: 100%; background: linear-gradient(135deg, #d4e0e8 0%, #c8d8e0 100%); display: flex; align-items: center; justify-content: center; }
+@keyframes floatParticle {
+  0% { opacity: 0; transform: translateY(0) scale(1); }
+  20% { opacity: var(--max-op, 0.08); }
+  80% { opacity: var(--max-op, 0.08); }
+  100% { opacity: 0; transform: translateY(calc(var(--vy, -40px))) scale(0.8); }
+}
+
+.hero-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 32px;
+  opacity: 0;
+  animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+.hero-eyebrow {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink60);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+}
+
+.hero-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+}
+
+.hero-title-large {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(64px, 13vw, 130px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.hero-title-for {
+  font-family: var(--sans);
+  font-size: clamp(10px, 2vw, 13px);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink60);
+  padding: 0 4px;
+  align-self: center;
+}
+
+.hero-subtitle {
+  font-family: var(--sans);
+  font-size: clamp(11px, 2vw, 13px);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink60);
+  margin-bottom: 56px;
+  opacity: 0;
+  animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.85s forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 36px;
+  background: var(--ink);
+  color: var(--white);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, background 0.18s ease;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 36px;
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, color 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-secondary:hover {
+  background: var(--ink);
+  color: var(--white);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeIn 1s ease 1.6s forwards;
+}
+
+.hero-scroll span {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink30);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 32px;
+  background: var(--ink30);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 0.8; transform: scaleY(0.6); }
+}
+
+/* ─── MAIN SECTION ─── */
+.main-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 24px 120px;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.section-count {
+  font-size: 12px;
+  color: var(--ink60);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* ─── SEARCH ─── */
+.search-wrap {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.search-wrap i {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 17px;
+  color: var(--ink30);
+  pointer-events: none;
+}
+
+#si {
+  width: 100%;
+  padding: 16px 20px 16px 52px;
+  background: var(--white);
+  border: 1px solid var(--softborder);
+  border-radius: var(--radius-xl);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.18s, box-shadow 0.18s;
+  -webkit-appearance: none;
+  outline: none;
+}
+
+#si::placeholder { color: var(--ink30); }
+#si:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(6,0,32,0.06), var(--shadow-sm); }
+
+/* ─── FILTER SECTIONS ─── */
+.filter-block { margin-bottom: 20px; }
+
+.filter-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink30);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 16px;
+  background: var(--white);
+  border: 1px solid var(--softborder);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink60);
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: var(--shadow-xs);
+}
+
+.chip i { font-size: 13px; }
+.chip:hover { border-color: var(--ink); color: var(--ink); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.chip.active { background: var(--ink); color: var(--white); border-color: var(--ink); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+
+/* ─── TABS ─── */
+.view-tabs {
+  display: flex;
+  background: var(--white);
+  border: 1px solid var(--softborder);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin: 32px 0;
+  box-shadow: var(--shadow-xs);
+}
+
+.view-tab {
+  flex: 1;
+  padding: 13px 16px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: center;
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink60);
+  border: none;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.view-tab:not(:last-child) { border-right: 1px solid var(--softborder); }
+.view-tab.active { background: var(--ink); color: var(--white); }
+
+/* ─── MAP ─── */
+.map-container {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--softborder);
+  height: 360px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  background: #dce8f0;
+}
+
 .map-svg { width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
-.map-pin { cursor: pointer; transition: transform 0.15s; }
-.map-pin:hover { transform: scale(1.2); }
-.map-pin circle { transition: all 0.15s; }
-.map-pin.highlighted circle:first-child { r: 14; }
 
-.map-tooltip { position: absolute; background: var(--color-background-primary); border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 8px 12px; font-size: 12px; color: var(--color-text-primary); pointer-events: none; z-index: 10; max-width: 160px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: none; }
-.map-tooltip strong { display: block; font-weight: 500; margin-bottom: 2px; }
-.map-tooltip span { color: var(--color-text-secondary); font-size: 11px; }
+.map-pin { cursor: pointer; transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.map-pin:hover { transform: scale(1.3); }
 
-.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.mtt {
+  position: absolute;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--softborder);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 20;
+  max-width: 170px;
+  display: none;
+  box-shadow: var(--shadow-md);
+}
 
-.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; cursor: pointer; transition: border-color 0.15s; position: relative; }
-.card:hover { border-color: var(--color-border-primary); }
-.card.highlighted { border: 2px solid var(--color-border-info); }
+.mtt strong { display: block; font-weight: 600; font-size: 13px; margin-bottom: 2px; color: var(--ink); }
+.mtt span { color: var(--ink60); font-size: 11px; }
 
-.card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-.card-name { font-size: 15px; font-weight: 500; color: var(--color-text-primary); line-height: 1.3; }
-.card-area { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
 
-.card-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
-.badge { display: inline-flex; align-items: center; gap: 3px; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
-.badge-category { background: #E6F1FB; color: #0C447C; }
-.badge-night { background: #EEEDFE; color: #3C3489; }
-.badge-day { background: #EAF3DE; color: #27500A; }
-.badge-book { background: #FAEEDA; color: #633806; }
-.badge-walkin { background: #E1F5EE; color: #085041; }
-.badge-musical { background: #FBEAF0; color: #72243E; }
-.badge-speakeasy { background: #FAECE7; color: #712B13; }
-.badge-sport { background: #EAF3DE; color: #27500A; }
-.badge-show { background: #EEEDFE; color: #3C3489; }
-.badge-done { background: var(--color-background-secondary); color: var(--color-text-secondary); }
-.badge-todo { background: #E6F1FB; color: #185FA5; }
-.badge-wishlist { background: #FAEEDA; color: #854F0B; }
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--ink60);
+  font-weight: 400;
+}
 
-.card-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; margin-bottom: 8px; }
-.card-meta { font-size: 12px; color: var(--color-text-tertiary); display: flex; flex-wrap: wrap; gap: 8px; }
-.card-meta span { display: flex; align-items: center; gap: 3px; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
-.detail-panel { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-top: 1.5rem; border: 0.5px solid var(--color-border-tertiary); display: none; }
+.map-note {
+  font-size: 11px;
+  color: var(--ink30);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ─── STATUS ROW ─── */
+.status-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.status-label { font-size: 11px; color: var(--ink30); letter-spacing: 0.08em; }
+
+.sbtn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--softborder);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--white);
+  color: var(--ink60);
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sbtn:hover { border-color: var(--ink); color: var(--ink); }
+.sbtn.sdone.active { background: #E1F5EE; color: #085041; border-color: #5dcaa5; }
+.sbtn.stodo.active { background: #E6F1FB; color: #0c447c; border-color: #378add; }
+.sbtn.swl.active { background: #FAEEDA; color: #633806; border-color: #ef9f27; }
+
+/* ─── CARDS GRID ─── */
+.count-lbl {
+  font-size: 12px;
+  color: var(--ink30);
+  margin-bottom: 20px;
+  letter-spacing: 0.04em;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--softborder);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.18s ease;
+  box-shadow: var(--shadow-xs);
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  animation: cardFadeIn 0.4s ease both;
+}
+
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--card-accent, var(--ink));
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(6,0,32,0.18); }
+.card:hover::before { opacity: 1; }
+.card.hl { border: 1.5px solid var(--ink); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.card.hl::before { opacity: 1; }
+
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+.card-name { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+.card-area { font-size: 11px; color: var(--ink60); margin-bottom: 12px; display: flex; align-items: center; gap: 3px; }
+.card-area i { font-size: 10px; }
+
+.badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.bc { background: var(--cat-activity-bg); color: var(--cat-activity-fg); }
+.bs { background: var(--cat-speakeasy-bg); color: var(--cat-speakeasy-fg); }
+.bg { background: var(--cat-bowling-bg); color: var(--cat-bowling-fg); }
+.ba { background: var(--cat-immersive-bg); color: var(--cat-immersive-fg); }
+.bp { background: var(--cat-experience-bg); color: var(--cat-experience-fg); }
+.bm { background: var(--cat-restaurant-bg); color: var(--cat-restaurant-fg); }
+.bw { background: var(--cat-pub-bg); color: var(--cat-pub-fg); }
+.bn { background: var(--cat-show-bg); color: var(--cat-show-fg); }
+.bnight { background: var(--cat-speakeasy-bg); color: var(--cat-speakeasy-fg); }
+.bday { background: var(--cat-bowling-bg); color: var(--cat-bowling-fg); }
+.bdayn { background: var(--cat-activity-bg); color: var(--cat-activity-fg); }
+
+/* status badges */
+.sbdone { background: #E1F5EE; color: #085041; }
+.sbtodo { background: #E6F1FB; color: #0c447c; }
+.sbwl { background: #FAEEDA; color: #633806; }
+
+.card-desc { font-size: 12.5px; color: var(--ink60); line-height: 1.6; margin-bottom: 14px; }
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--ink30);
+  border-top: 1px solid var(--ink10);
+  padding-top: 12px;
+}
+
+.card-meta span { display: flex; align-items: center; gap: 4px; }
+.card-meta i { font-size: 11px; }
+
+/* ─── DETAIL PANEL ─── */
+.detail-panel {
+  display: none;
+  margin-top: 24px;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--softborder);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-lg);
+  animation: detailOpen 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes detailOpen {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .detail-panel.open { display: block; }
-.detail-close { float: right; cursor: pointer; font-size: 18px; color: var(--color-text-secondary); line-height: 1; }
-.detail-title { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
-.detail-area { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 12px; }
-.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-.detail-field label { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 3px; }
-.detail-field p { font-size: 13px; color: var(--color-text-primary); line-height: 1.5; }
-.detail-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 0.5px solid var(--color-border-tertiary); }
-.detail-links a { font-size: 13px; color: var(--color-text-info); display: flex; align-items: center; gap: 4px; }
 
-.count-label { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 12px; }
+.detail-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+.detail-close {
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--softborder);
+  background: var(--bg);
+  color: var(--ink60);
+  cursor: pointer;
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.18s ease;
+  font-family: var(--sans);
+}
+.detail-close:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
 
-.status-toggle { display: flex; gap: 6px; align-items: center; position: absolute; top: 10px; right: 10px; }
-.status-dot { width: 8px; height: 8px; border-radius: 50%; }
-.status-done { background: #1D9E75; }
-.status-todo { background: #378ADD; }
-.status-wishlist { background: #EF9F27; }
+.detail-name { font-family: var(--serif); font-size: clamp(22px, 4vw, 30px); font-weight: 700; color: var(--ink); line-height: 1.2; }
+.detail-area { font-size: 12px; color: var(--ink60); margin: 6px 0 20px; display: flex; align-items: center; gap: 4px; }
+.detail-full { font-size: 13.5px; color: var(--ink60); line-height: 1.75; margin-bottom: 28px; border-left: 3px solid var(--soft); padding-left: 20px; }
 
-.empty-state { text-align: center; padding: 3rem; color: var(--color-text-secondary); font-size: 14px; }
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
 
-.section-note { font-size: 12px; color: var(--color-text-tertiary); padding: 8px 12px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); margin-bottom: 1rem; }
+.detail-field label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink30);
+  display: block;
+  margin-bottom: 5px;
+}
 
-.legend { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 1rem; }
-.legend-item { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--color-text-secondary); }
-.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+.detail-field p { font-size: 13px; color: var(--ink); line-height: 1.55; }
 
-.status-btn { padding: 4px 10px; border-radius: 999px; border: 0.5px solid var(--color-border-secondary); font-size: 12px; cursor: pointer; background: var(--color-background-primary); color: var(--color-text-secondary); transition: all 0.15s; }
-.status-btn:hover { border-color: var(--color-border-primary); }
-.status-btn.active { font-weight: 500; }
-.status-btn.s-done.active { background: #E1F5EE; color: #085041; border-color: #5DCAA5; }
-.status-btn.s-todo.active { background: #E6F1FB; color: #0C447C; border-color: #378ADD; }
-.status-btn.s-wishlist.active { background: #FAEEDA; color: #633806; border-color: #EF9F27; }
+.detail-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: 1px solid var(--ink10);
+  margin-bottom: 20px;
+}
+
+.detail-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  background: var(--bg);
+  border: 1px solid var(--softborder);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+.detail-links a:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+.status-update { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-top: 16px; border-top: 1px solid var(--ink10); }
+.status-update-label { font-size: 11px; color: var(--ink30); letter-spacing: 0.06em; }
+
+.status-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--softborder);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--white);
+  color: var(--ink60);
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.status-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+/* ─── SEASONAL PILL ─── */
+.seasonal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--cat-seasonal-bg);
+  color: var(--cat-seasonal-fg);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+/* ─── EMPTY STATE ─── */
+.empty {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--ink30);
+  font-size: 14px;
+  grid-column: 1 / -1;
+}
+
+.empty-title { font-family: var(--serif); font-size: 22px; color: var(--ink60); margin-bottom: 8px; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ─── DIVIDER ─── */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--softborder) 30%, var(--softborder) 70%, transparent);
+  margin: 0;
+}
+
+/* ─── MOBILE ─── */
+@media (max-width: 640px) {
+  .hero { padding: 48px 20px 72px; min-height: 100svh; }
+  .hero-title { gap: 10px; }
+  .hero-title-for { display: none; }
+  .main-section { padding: 48px 16px 80px; }
+  .cards-grid { grid-template-columns: 1fr; gap: 12px; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .detail-panel { padding: 20px; }
+  .chip { padding: 7px 12px; font-size: 11px; }
+  .map-container { height: 260px; }
+  .view-tab { font-size: 11px; padding: 12px 10px; }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+
+@media (max-width: 380px) {
+  .hero-title-large { font-size: 52px; }
+  .hero-actions { flex-direction: column; width: 100%; }
+  .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+}
+
+/* ─── HERO DECORATION LINE ─── */
+.hero-line {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--softborder) 30%, var(--softborder) 70%, transparent);
+  pointer-events: none;
+}
+
+/* ─── ICON SVG ─── */
+.prescription-icon { display: block; }
 </style>
+</head>
+<body>
 
-</head><body><h2 class="sr-only">London date spots interactive guide with map and filterable cards</h2>
-<div class="app">
-  <div class="header">
-    <h1><i class="ti ti-heart" aria-hidden="true" style="font-size:20px; vertical-align:-2px; margin-right:6px;"></i>London date spots</h1>
-    <p>Your personal guide to the best date ideas in the city — click any spot to explore details</p>
+<!-- ─── HERO ─── -->
+<section class="hero" id="hero">
+  <div class="hero-particles" id="particles" aria-hidden="true"></div>
+  <div class="hero-line" style="left:20%"></div>
+  <div class="hero-line" style="right:20%"></div>
+
+  <!-- Prescription icon -->
+  <div class="hero-icon" aria-hidden="true">
+    <svg class="prescription-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="12" y="6" width="36" height="46" rx="4" stroke="#060020" stroke-width="1.5" fill="none"/>
+      <path d="M20 16h24M20 23h24M20 30h16M20 37h10" stroke="#060020" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M42 42l10 10M46 46l6-6" stroke="#060020" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="46" cy="46" r="6" stroke="#060020" stroke-width="1.5" fill="none"/>
+      <path d="M28 8l2-3 2 3" stroke="#060020" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="31" cy="4" r="1" fill="#060020"/>
+    </svg>
   </div>
 
-  <div class="search-bar">
-    <i class="ti ti-search" aria-hidden="true" style="font-size:16px; color:var(--color-text-secondary);"></i>
-    <input type="text" id="searchInput" placeholder="Search venues, areas, activities..." oninput="filterSpots()">
+  <p class="hero-eyebrow">As the doctor ordered</p>
+
+  <div class="hero-title" role="heading" aria-level="1">
+    <span class="hero-title-large">Dates</span>
+    <span class="hero-title-for">as prescribed for</span>
+    <span class="hero-title-large">London</span>
   </div>
 
-  <div class="filters">
+  <p class="hero-subtitle">A Unicorn's Guide to the Gems</p>
+
+  <div class="hero-actions">
+    <button class="btn-secondary" onclick="document.getElementById('guide').scrollIntoView({behavior:'smooth'})">
+      <i class="ti ti-search"></i> Search
+    </button>
+    <button class="btn-primary" onclick="document.getElementById('guide').scrollIntoView({behavior:'smooth'})">
+      <i class="ti ti-map"></i> Guide
+    </button>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ─── GUIDE SECTION ─── -->
+<main class="main-section" id="guide">
+
+  <div class="section-header">
+    <h2 class="section-title">The full guide</h2>
+    <span class="section-count" id="section-count">44 venues</span>
+  </div>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <i class="ti ti-search" aria-hidden="true"></i>
+    <input type="text" id="si" placeholder="Search by name, area, activity, vibe…" oninput="render()" autocomplete="off" autocorrect="off" spellcheck="false">
+  </div>
+
+  <!-- Category filter -->
+  <div class="filter-block">
     <span class="filter-label">Category</span>
-    <button class="chip active" onclick="setFilter('all')" id="f-all">All</button>
-    <button class="chip" onclick="setFilter('mini golf')" id="f-mini golf"><i class="ti ti-golf" aria-hidden="true"></i> Mini golf</button>
-    <button class="chip" onclick="setFilter('speakeasy')" id="f-speakeasy"><i class="ti ti-key" aria-hidden="true"></i> Speakeasy</button>
-    <button class="chip" onclick="setFilter('activity bar')" id="f-activity bar"><i class="ti ti-device-gamepad" aria-hidden="true"></i> Activity bar</button>
-    <button class="chip" onclick="setFilter('pub')" id="f-pub"><i class="ti ti-beer" aria-hidden="true"></i> Pub</button>
-    <button class="chip" onclick="setFilter('experience')" id="f-experience"><i class="ti ti-sparkles" aria-hidden="true"></i> Experience</button>
-    <button class="chip" onclick="setFilter('show')" id="f-show"><i class="ti ti-masks-theater" aria-hidden="true"></i> Show / Musical</button>
-    <button class="chip" onclick="setFilter('immersive')" id="f-immersive"><i class="ti ti-360-view" aria-hidden="true"></i> Immersive</button>
-    <button class="chip" onclick="setFilter('bowling')" id="f-bowling"><i class="ti ti-bowling" aria-hidden="true"></i> Bowling</button>
+    <div class="chips">
+      <button class="chip active" onclick="setF('all')" id="f-all">All</button>
+      <button class="chip" onclick="setF('mini golf')" id="f-mini golf"><i class="ti ti-golf"></i> Mini golf</button>
+      <button class="chip" onclick="setF('speakeasy')" id="f-speakeasy"><i class="ti ti-key"></i> Speakeasy</button>
+      <button class="chip" onclick="setF('activity bar')" id="f-activity bar"><i class="ti ti-device-gamepad-2"></i> Activity bar</button>
+      <button class="chip" onclick="setF('pub')" id="f-pub"><i class="ti ti-beer"></i> Pub / bar</button>
+      <button class="chip" onclick="setF('experience')" id="f-experience"><i class="ti ti-sparkles"></i> Experience</button>
+      <button class="chip" onclick="setF('show')" id="f-show"><i class="ti ti-masks-theater"></i> Show</button>
+      <button class="chip" onclick="setF('immersive')" id="f-immersive"><i class="ti ti-360-view"></i> Immersive</button>
+      <button class="chip" onclick="setF('bowling')" id="f-bowling"><i class="ti ti-bowling"></i> Bowling / Skating</button>
+      <button class="chip" onclick="setF('restaurant')" id="f-restaurant"><i class="ti ti-tool-kitchen-2"></i> Restaurant</button>
+      <button class="chip" onclick="setF('seasonal')" id="f-seasonal"><i class="ti ti-snowflake"></i> Seasonal</button>
+    </div>
   </div>
 
-  <div class="filters" style="margin-top:-8px;">
+  <!-- Area filter -->
+  <div class="filter-block">
     <span class="filter-label">Area</span>
-    <button class="chip active" onclick="setAreaFilter('all')" id="a-all">All areas</button>
-    <button class="chip" onclick="setAreaFilter('Soho / West End')" id="a-Soho / West End">Soho / West End</button>
-    <button class="chip" onclick="setAreaFilter('City / Shoreditch')" id="a-City / Shoreditch">City / Shoreditch</button>
-    <button class="chip" onclick="setAreaFilter('South Bank')" id="a-South Bank">South Bank</button>
-    <button class="chip" onclick="setAreaFilter('Canary Wharf')" id="a-Canary Wharf">Canary Wharf</button>
-    <button class="chip" onclick="setAreaFilter('South London')" id="a-South London">South London</button>
-    <button class="chip" onclick="setAreaFilter('Kings Cross')" id="a-Kings Cross">King's Cross</button>
-  </div>
-
-  <div class="tabs">
-    <button class="tab active" onclick="setView('map')" id="tab-map"><i class="ti ti-map-pin" aria-hidden="true"></i> Map view</button>
-    <button class="tab" onclick="setView('cards')" id="tab-cards"><i class="ti ti-layout-cards" aria-hidden="true"></i> Cards view</button>
-  </div>
-
-  <div id="mapView">
-    <div class="legend">
-      <div class="legend-item"><div class="legend-dot" style="background:#D85A30;"></div> Mini golf</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#534AB7;"></div> Speakeasy</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#1D9E75;"></div> Activity bar</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#888780;"></div> Pub / bar</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#D4537E;"></div> Experience</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#378ADD;"></div> Show</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#BA7517;"></div> Immersive</div>
+    <div class="chips">
+      <button class="chip active" onclick="setA('all')" id="a-all">All areas</button>
+      <button class="chip" onclick="setA('Soho / West End')" id="a-Soho / West End">Soho / West End</button>
+      <button class="chip" onclick="setA('City / Shoreditch')" id="a-City / Shoreditch">City / Shoreditch</button>
+      <button class="chip" onclick="setA('South Bank')" id="a-South Bank">South Bank</button>
+      <button class="chip" onclick="setA('Canary Wharf')" id="a-Canary Wharf">Canary Wharf</button>
+      <button class="chip" onclick="setA('South London')" id="a-South London">South London</button>
+      <button class="chip" onclick="setA('Kings Cross')" id="a-Kings Cross">King's Cross</button>
+      <button class="chip" onclick="setA('North London')" id="a-North London">North London</button>
+      <button class="chip" onclick="setA('East London')" id="a-East London">East London</button>
     </div>
-    <div class="map-area" id="mapContainer">
-      <svg class="map-svg" id="mapSvg" viewBox="0 0 680 340"></svg>
-      <div class="map-tooltip" id="mapTooltip"></div>
-    </div>
-    <div class="section-note"><i class="ti ti-info-circle" aria-hidden="true"></i> Click a pin to highlight the venue card below. Pins are approximate positions across London.</div>
-    <p class="count-label" id="mapCount"></p>
-    <div class="cards-grid" id="mapCards"></div>
   </div>
 
-  <div id="cardsView" style="display:none;">
-    <p class="count-label" id="cardsCount"></p>
-    <div class="filters" style="margin-bottom:1rem;">
-      <span class="filter-label">Status</span>
-      <button class="status-btn s-done" onclick="toggleStatus('done')" id="sb-done"><i class="ti ti-check" aria-hidden="true"></i> Done</button>
-      <button class="status-btn s-todo" onclick="toggleStatus('todo')" id="sb-todo"><i class="ti ti-clock" aria-hidden="true"></i> Want to do</button>
-      <button class="status-btn s-wishlist" onclick="toggleStatus('wishlist')" id="sb-wishlist"><i class="ti ti-star" aria-hidden="true"></i> Found online</button>
-    </div>
-    <div class="cards-grid" id="cardsGrid"></div>
+  <!-- View tabs -->
+  <div class="view-tabs" role="tablist">
+    <button class="view-tab active" onclick="setV('map')" id="tv-map" role="tab" aria-selected="true">
+      <i class="ti ti-map-pin"></i> Map view
+    </button>
+    <button class="view-tab" onclick="setV('cards')" id="tv-cards" role="tab" aria-selected="false">
+      <i class="ti ti-layout-cards"></i> Cards view
+    </button>
   </div>
 
-  <div class="detail-panel" id="detailPanel">
-    <span class="detail-close" onclick="closeDetail()">✕</span>
-    <div id="detailContent"></div>
+  <!-- Map view -->
+  <div id="mapView" role="tabpanel">
+    <div class="legend" aria-label="Map legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#D85A30"></div> Mini golf</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#534AB7"></div> Speakeasy</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#1D9E75"></div> Activity bar</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#888780"></div> Pub / bar</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#D4537E"></div> Experience</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#378ADD"></div> Show</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#BA7517"></div> Immersive</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#639922"></div> Restaurant</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#63b3d4"></div> Seasonal</div>
+    </div>
+
+    <div class="map-container" id="mc" aria-label="Interactive map of London date spots">
+      <svg class="map-svg" id="ms" viewBox="0 0 900 320" aria-hidden="true"></svg>
+      <div class="mtt" id="mtt" role="tooltip"></div>
+    </div>
+
+    <p class="map-note"><i class="ti ti-info-circle"></i> Pins are approximate positions. Click any pin to reveal full details below.</p>
+    <p class="count-lbl" id="mcl" aria-live="polite"></p>
+    <div class="cards-grid" id="mcards"></div>
   </div>
-</div>
+
+  <!-- Cards view -->
+  <div id="cardsView" style="display:none" role="tabpanel">
+    <div class="status-row">
+      <span class="status-label">Status</span>
+      <button class="sbtn sdone" onclick="toggleS('done')" id="sb-done"><i class="ti ti-check"></i> Done</button>
+      <button class="sbtn stodo" onclick="toggleS('todo')" id="sb-todo"><i class="ti ti-clock"></i> Want to do</button>
+      <button class="sbtn swl" onclick="toggleS('wishlist')" id="sb-wishlist"><i class="ti ti-star"></i> Found online</button>
+    </div>
+    <p class="count-lbl" id="ccl" aria-live="polite"></p>
+    <div class="cards-grid" id="cgrid"></div>
+  </div>
+
+  <!-- Detail panel -->
+  <div class="detail-panel" id="dp" role="region" aria-label="Venue details">
+    <div id="dc"></div>
+  </div>
+
+</main>
 
 <script>
-const spots = [
-  {
-    id: 1,
-    name: "Puttshack",
-    area: "Bank / White City",
-    areaGroup: "City / Shoreditch",
-    category: "mini golf",
-    shortDesc: "Tech-infused indoor mini golf with auto-scoring, neon vibes and a buzzing bar.",
-    fullDesc: "The world's first super-tech indoor mini golf experience. Uses patented tracking technology to auto-score your game. Bank has 3 courses and White City has 4. Neon lighting, competitive fun, and a full restaurant + bar setup. Great for a date — you actually have something to do while chatting.",
-    booking: "Booking recommended, online",
-    price: "~£8.50–£14pp per round online. Budget ~£50–£80pp including drinks and food.",
-    drinks: "Full cocktail menu, bars, wine, food menu",
-    hours: "Mon–Thu 11am–9pm, Fri 11am–10pm, Sat 11am–11pm, Sun 11am–11pm (approx)",
-    timeSlot: "Booked time slot, ~30 min per round per 2 players",
-    vibe: "Evening or daytime",
-    outfit: "Casual-smart — anything goes, it's energetic",
-    duration: "1.5–3 hours",
-    dayOrNight: "Day or night",
-    nearby: "Bank: steps from Bank/Monument stations, near the Gherkin. White City: inside Westfield shopping centre.",
-    website: "https://www.puttshack.com/uk/",
-    instagram: "https://www.instagram.com/puttshackuk/",
-    status: "todo",
-    x: 410, y: 145
-  },
-  {
-    id: 2,
-    name: "West End Musicals",
-    area: "West End / Theatre District",
-    areaGroup: "Soho / West End",
-    category: "show",
-    shortDesc: "World-class musicals in London's iconic theatre district. Currently showing: Hamilton, Lion King, Phantom, Wicked, Mamma Mia, and more.",
-    fullDesc: "Currently playing in 2026: Hamilton (Victoria Palace), The Lion King (Lyceum), Wicked (Apollo Victoria), The Phantom of the Opera (His Majesty's), Mamma Mia (Novello), Paddington The Musical (Savoy), Avenue Q (Shaftesbury), Kinky Boots (London Coliseum), Beetlejuice (Prince Edward — opening summer 2026), Jesus Christ Superstar (London Palladium — 2026).",
-    booking: "Always book in advance — many sell out weeks ahead",
-    price: "£25–£150pp depending on show, seat, and day. Budget £60–£100pp per person for decent seats.",
-    drinks: "Bar available in all theatres pre-show and at interval",
-    hours: "Evening shows typically 7:30pm. Matinees Sat/Sun ~2–3pm",
-    timeSlot: "Fixed time slot, 2–3 hours with interval",
-    vibe: "A proper evening out",
-    outfit: "Smart casual to dressed up — it's a West End show, go all out!",
-    duration: "2.5–3 hours",
-    dayOrNight: "Night (or matinee afternoon)",
-    nearby: "Theatres cluster around Covent Garden, Shaftesbury Avenue, Strand. Easy from Leicester Square, Covent Garden tube.",
-    website: "https://www.londonboxoffice.co.uk/all-london-shows/2026",
-    instagram: null,
-    status: "todo",
-    x: 280, y: 155
-  },
-  {
-    id: 3,
-    name: "Mayor of Scaredy Cat Town",
-    area: "Spitalfields, E1",
-    areaGroup: "City / Shoreditch",
-    category: "speakeasy",
-    shortDesc: "Enter through a Smeg fridge. Basement speakeasy under The Breakfast Club with character cocktails.",
-    fullDesc: "Hidden under The Breakfast Club on Artillery Lane. Walk in, say 'I'm here to see the Mayor' — they direct you to a Smeg fridge door. Inside is a moody basement cocktail bar with vintage furniture, exposed brick, and a Canadian whisky lodge vibe. Cocktails include things like the Chiquita (whisky, Advocaat, banana) and Mayor's Tea Party (Earl Grey gin). Bottomless brunch available Sat & Sun from £39pp.",
-    booking: "Reservation recommended, especially weekends",
-    price: "Cocktails ~£12–14. Bottomless brunch £39pp. Budget ~£50–70pp for a drinks evening.",
-    drinks: "Cocktails, craft beers, wines, bar snacks, sharing plates",
-    hours: "Mon–Thu 5pm–12am, Fri 3pm–12am, Sat 12pm–12am, Sun 12pm–10:30pm",
-    timeSlot: "Table time limit (usually 2 hrs), personal freedom within that",
-    vibe: "Intimate, moody, secretive — perfect for a date",
-    outfit: "Smart casual to vintage-chic",
-    duration: "1.5–2.5 hours",
-    dayOrNight: "Night",
-    nearby: "Steps from Liverpool Street station. Very close to Shoreditch High Street, Spitalfields Market, and Brick Lane.",
-    website: "https://www.thebreakfastclubcafes.com/mayor-of-scaredy-cat-town/",
-    instagram: "https://www.instagram.com/mayorofscaredy/",
-    status: "todo",
-    x: 435, y: 148
-  },
-  {
-    id: 4,
-    name: "Bunga 90",
-    area: "Drury Lane, Covent Garden",
-    areaGroup: "Soho / West End",
-    category: "activity bar",
-    shortDesc: "Immersive 90s bar with private karaoke rooms, arcade games, cocktails, and American pizza.",
-    fullDesc: "Enter through a flickering Blockbuster-style video store on Drury Lane. Inside: multiple karaoke zones (private rooms + bar-top singing), free arcade games (Jurassic Park pinball, jumbo Game Boys, Super Nintendos), neon-soaked rave loos, and cocktails served from Nokia phones or Britney's head. Pizza served all night. Open Mon–Sun, walk-ins welcome but booking advised.",
-    booking: "Recommended, walk-ins welcome",
-    price: "Free entry. Cocktails ~£12–16. 12\" pizza ~£14. Budget ~£50–70pp for a fun night.",
-    drinks: "Full cocktail menu, Bacardi Breezer, craft beers, wine, full pizza menu",
-    hours: "Mon–Sun (alcohol licence until 2am)",
-    timeSlot: "Total freedom — no time limits",
-    vibe: "High energy, novelty, great for nostalgia laughs",
-    outfit: "Fun and casual — lean into the 90s theme!",
-    duration: "2–4 hours",
-    dayOrNight: "Night",
-    nearby: "Drury Lane — between Covent Garden and Holborn tube stations. Near Royal Opera House, lots of pre/post dinner options nearby.",
-    website: "https://www.bunga90.com/",
-    instagram: "https://www.instagram.com/wearebunga90/",
-    status: "todo",
-    x: 295, y: 152
-  },
-  {
-    id: 5,
-    name: "All Star Lanes",
-    area: "Brick Lane / Holborn / White City / Stratford",
-    areaGroup: "City / Shoreditch",
-    category: "bowling",
-    shortDesc: "Retro American-themed luxury bowling with karaoke booths, cocktails, and full food menu.",
-    fullDesc: "Vintage Americana meets boutique bowling. Retro-inspired lanes, cocktail bars, private karaoke booths, and arcade games. Brick Lane is the most Shoreditch-cool location; Holborn is most central. Serves hearty American food — burgers, hot dogs, loaded nachos. Karaoke booths hold up to 14 people.",
-    booking: "Advance booking essential at peak times",
-    price: "Bowling: ~£9.50–£14pp per game. Karaoke: ~£12pp per hour. Budget ~£60–80pp with food and drinks.",
-    drinks: "Full cocktail bar, wine, craft beers, full food menu",
-    hours: "Mon–Thu from midday, Fri–Sun from midday (closes ~11pm–12am)",
-    timeSlot: "Booked time slots for bowling and karaoke",
-    vibe: "Fun and social — works day or night",
-    outfit: "Casual — comfy shoes for bowling",
-    duration: "2–3 hours",
-    dayOrNight: "Day or night",
-    nearby: "Brick Lane: Shoreditch/East London, near Spitalfields. Holborn: central, near Covent Garden. Stratford: east, near Westfield.",
-    website: "https://www.allstarlanes.co.uk/",
-    instagram: "https://www.instagram.com/allstarlanes/",
-    status: "todo",
-    x: 445, y: 165
-  },
-  {
-    id: 6,
-    name: "Swingers Crazy Golf",
-    area: "West End (Oxford Circus area) — City location now closed",
-    areaGroup: "Soho / West End",
-    category: "mini golf",
-    shortDesc: "1920s English seaside-themed crazy golf with cocktail bars, street food, and carnival games.",
-    fullDesc: "Swingers West End is off Oxford Circus — a Belle Époque-inspired seaside funfair vibe indoors. Two 9-hole courses: The Big Wheel and Helter Skelter. Four cocktail bars and street food vendors (pizza, tacos, burgers, donuts). Also has carnival games like Down-the-Clown, Skeeball, and Water Gun Fun. Note: the City location closed in early 2025.",
-    booking: "Pre-booking strongly recommended",
-    price: "From £12pp (off-peak) to ~£19pp for golf + carnival games combo. Budget ~£50–70pp with food and drinks.",
-    drinks: "4 cocktail bars, street food menu (multiple vendors)",
-    hours: "Daily — check website for times",
-    timeSlot: "Booked tee time, self-paced once started",
-    vibe: "Lively and playful",
-    outfit: "Fun casual",
-    duration: "2–3 hours",
-    dayOrNight: "Day or night",
-    nearby: "John Prince's Street, just off Oxford Circus. Near Regent Street, Carnaby Street, and Bond Street.",
-    website: "https://www.swingers.club/uk",
-    instagram: "https://www.instagram.com/swingersclub/",
-    status: "todo",
-    x: 255, y: 150
-  },
-  {
-    id: 7,
-    name: "HiddenCity",
-    area: "Multiple starting points: South Kensington, Southbank, Marylebone, Strand",
-    areaGroup: "South Bank",
-    category: "experience",
-    shortDesc: "City-wide treasure hunt on your phone — solve clues, uncover secret London locations. Themes: Sherlock, Bond 007, Alice in Wonderland, and more.",
-    fullDesc: "Self-guided adventure game across London. Clues sent to your phone as you walk the city. Stories include Moriarty's Game (Sherlock Holmes), 007 Shadow of Spectre, The Hunt for the Cheshire Cat, and The Enchanted Mirror. Takes 3–4 hours, built-in food/drink break points at pubs and cafés. Teams of 2–5. Fully flexible — cancel, change dates, or add players any time.",
-    booking: "Book online. Fully flexible cancellation.",
-    price: "From £19–£29.50pp depending on experience. No food/drink included — budget extra for pub stops.",
-    drinks: "Built-in pub break points en route",
-    hours: "Daily 10am–7:30pm start times (latest varies)",
-    timeSlot: "Booked start time, completely self-paced",
-    vibe: "Adventurous, exploring, great convo filler",
-    outfit: "Comfortable walking shoes — you cover a lot of ground",
-    duration: "3–4 hours",
-    dayOrNight: "Day",
-    nearby: "Starting points vary by experience. South Kensington start is near V&A, Natural History Museum.",
-    website: "https://www.inthehiddencity.com/",
-    instagram: "https://www.instagram.com/inthehiddencity/",
-    status: "todo",
-    x: 245, y: 175
-  },
-  {
-    id: 8,
-    name: "Cahoots",
-    area: "Kingly Court, Soho / Borough Yards",
-    areaGroup: "Soho / West End",
-    category: "speakeasy",
-    shortDesc: "1940s underground speakeasy hidden inside a disused Soho tube station. Swing bands, Blitz-spirit cocktails, and wartime atmosphere.",
-    fullDesc: "Enter via a door marked 'To the Trains' in Kingly Court, Soho. Doorman in 1940s costume. Three spaces: Northbound Platform, Ticket Hall Boozer & Southbound Platform. Cocktails include the Cahooch (rum, bourbon, Cointreau, vermouth). Weekends have live swing bands, DJs, piano singalongs. Also now has a new Cahoots Postal Office location in Borough Yards near London Bridge, with a pneumatic cocktail delivery system.",
-    booking: "Booking essential for evenings and weekends",
-    price: "No cover charge. Cocktails ~£14–16. Saturday package: £55pp (welcome drink + 2 cocktail rounds + sandwich + chips + brownie). Budget ~£60–80pp for an evening.",
-    drinks: "Full cocktail bar, bar snacks, canapes, desserts",
-    hours: "Mon–Wed 5pm–1am, Thu–Fri 4pm–2am, Sat 2pm–3am, Sun 3pm–12am",
-    timeSlot: "Timed table reservation, usually 2 hours",
-    vibe: "Theatrical and immersive — one of the best date bars in London",
-    outfit: "This is the one to dress up for. 40s-inspired or smart evening wear.",
-    duration: "2–3 hours",
-    dayOrNight: "Night",
-    nearby: "Kingly Court, off Carnaby Street. Near Oxford Circus, Regent Street, and Soho restaurants.",
-    website: "https://www.cahoots.co.uk/",
-    instagram: "https://www.instagram.com/cahoots_london/",
-    status: "todo",
-    x: 265, y: 155
-  },
-  {
-    id: 9,
-    name: "Clays Bar",
-    area: "City (Moorgate) / Canary Wharf / Soho (Brewer St)",
-    areaGroup: "City / Shoreditch",
-    category: "activity bar",
-    shortDesc: "Immersive virtual clay target shooting bar. Think British countryside sport, but with cocktails on tap and 4K screens.",
-    fullDesc: "Virtual clay pigeon shooting on massive 4K screens using tech-tracked guns. Multiple shooting pegs, private rooms available. Extensive cocktail menu with 'clarified cocktails on tap'. Small plates and sharing platters. City location near Moorgate (3-min walk). Canary Wharf and Soho locations also available. Silver package: £76pp for 3 hours of game play + 2 hours unlimited drinks + food.",
-    booking: "Booking strongly recommended",
-    price: "Packages from ~£55pp (City). Silver package £76pp inc. unlimited drinks and food. Budget £60–90pp.",
-    drinks: "Premium cocktail bar (cocktails on tap), wines, craft beers, small plates menu",
-    hours: "Wed–Sat from 5pm (approx), closes ~1–2am",
-    timeSlot: "Booked session, self-paced within time",
-    vibe: "Sophisticated activity date — very photogenic",
-    outfit: "Smart casual",
-    duration: "2–3 hours",
-    dayOrNight: "Night",
-    nearby: "City: 3 min from Moorgate station, near Barbican and Liverpool Street. Canary Wharf: Crossrail/DLR.",
-    website: "https://clays.bar/",
-    instagram: "https://www.instagram.com/clays.bar/",
-    status: "todo",
-    x: 420, y: 150
-  },
-  {
-    id: 10,
-    name: "Gravity MAX Wandsworth",
-    area: "Southside Shopping Centre, Wandsworth",
-    areaGroup: "South London",
-    category: "activity bar",
-    shortDesc: "85,000 sq ft multi-activity mega venue: e-karting, AR bowling, VR, urban golf, shuffleboard, arcade, sports bar.",
-    fullDesc: "London's biggest all-action entertainment complex over 3 floors inside Southside Shopping Centre. Ground floor: Japanese e-karts and Hologate VR. First floor: massive FunBox arcade with latest machines. Top floor: AR bowling (14 lanes), AR darts, Urban Street Golf, Shuffleboard, Immersive Gamebox, Esports Arena. Food hall and Newton's Sports Bar on site. Plan 4–6 hours — there's a lot.",
-    booking: "Booking recommended per activity",
-    price: "~£12–15pp per activity (e-karts, bowling etc). Plan £50–80pp for a big session with food.",
-    drinks: "Newton's Sports Bar, food hall on site",
-    hours: "Mon–Thu 11am–10pm, Fri 11am–11pm, Sat 10am–11pm, Sun 10am–10pm",
-    timeSlot: "Mix — some booked slots (e-karts, bowling), some open access",
-    vibe: "High energy day or evening — great for a fun playful date",
-    outfit: "Comfy and casual — you'll be active",
-    duration: "3–5 hours",
-    dayOrNight: "Day or night",
-    nearby: "Wandsworth High Street, Southside Shopping Centre. Near Wandsworth Town rail station.",
-    website: "https://gravity-global.com/max/wandsworth/",
-    instagram: "https://www.instagram.com/gravityglobal/",
-    status: "todo",
-    x: 285, y: 235
-  },
-  {
-    id: 11,
-    name: "Fairgame",
-    area: "Canary Wharf / St Paul's (City)",
-    areaGroup: "Canary Wharf",
-    category: "activity bar",
-    shortDesc: "Adults-only funfair with tech-powered classic fairground games, leaderboards, street food, and cocktails.",
-    fullDesc: "All your favourite fairground games (whack-a-mole, hook-a-duck, roll-a-ball derby, skeeball, shoot the clown) wired up to live leaderboards via RFID tech. Canary Wharf has 9 games; City (St Paul's) location has 12 brand-new exclusive games including Beaky Finders (world's biggest indoor hook-a-duck) and OAP-RIX (Mario Kart meets bingo). Street food from Burger&Beyond, Alby's Pizza, Le Bab. Prosecco-infused candyfloss. 90 min sessions.",
-    booking: "Booking essential, especially weekends",
-    price: "From £22pp (off-peak Tue–Thu) to £25pp (peak/weekends) for 90 min. Budget ~£50–70pp with food and drinks.",
-    drinks: "Full cocktail bars at both venues, craft beers, street food",
-    hours: "Tue–Wed 11:30am–12am, Thu–Fri 11:30am–1am, Sat 10:30am–1am, Sun 11:30am–12am (closed Mon)",
-    timeSlot: "90-minute play session, timed",
-    vibe: "Playful, competitive, nostalgic",
-    outfit: "Fun casual",
-    duration: "2–3 hours",
-    dayOrNight: "Day or night",
-    nearby: "Canary Wharf: DLR/Jubilee. St Paul's: steps from St Paul's Cathedral and One New Change.",
-    website: "https://www.wearefairgame.com/",
-    instagram: "https://www.instagram.com/wearefairgame/",
-    status: "todo",
-    x: 470, y: 160
-  },
-  {
-    id: 12,
-    name: "The Thieves (Four Thieves)",
-    area: "Lavender Gardens, Battersea",
-    areaGroup: "South London",
-    category: "pub",
-    shortDesc: "Epic Battersea pub with arcade, karaoke, RC car racing, VR, live events, gin yard, and micro-brewery.",
-    fullDesc: "A 500-capacity Victorian pub re-launched as an adult playground. Three floors of entertainment: pub with full food menu (burgers, sourdough pizza, Sunday roasts), Gin Yard with 70+ gins, tap room with house-brewed ales, and The Thieves Gambit arcade (darts, pool, RC racing, Mario Kart, House of the Dead). Regular live entertainment: ABBA parties, 90s pop nights, bingo, burlesque, karaoke. Walk-ins welcome — no booking required for general pub use.",
-    booking: "Walk-in for pub. Book for specific events/karaoke.",
-    price: "Free entry. Drinks reasonably priced. Budget ~£40–60pp for drinks, food, and arcade credits.",
-    drinks: "Full pub menu, 70+ gins, house-brewed ales, cocktails, pizza kitchen",
-    hours: "Mon–Thu 11am–12am, Fri–Sat 11am–2am, Sun 11am–10pm",
-    timeSlot: "Total freedom — pub format",
-    vibe: "Lively, eclectic, never boring",
-    outfit: "Smart casual (Fri/Sat: no sportswear or fancy dress)",
-    duration: "2–4 hours",
-    dayOrNight: "Day or night",
-    nearby: "Lavender Gardens, Battersea. Near Clapham Junction rail station (short walk). Close to Clapham and Battersea Power Station.",
-    website: "https://www.thethieves.pub/",
-    instagram: "https://www.instagram.com/thethievespub/",
-    status: "todo",
-    x: 295, y: 228
-  },
-  {
-    id: 13,
-    name: "Draughts",
-    area: "Leake Street, Waterloo / Queen Elizabeth Olympic Park, Stratford",
-    areaGroup: "South Bank",
-    category: "activity bar",
-    shortDesc: "London's original board game café with 1,000+ games, craft beer, cocktails, and full food menu.",
-    fullDesc: "London's first board game café. Waterloo is in the famous Leake Street graffiti tunnel (under Waterloo station) — cool, grungy, central. Stratford is at the Queen Elizabeth Olympic Park, newer and more family-friendly. 1,000+ games to choose from. Staff help you pick. Full food menu, craft beers, cocktails, coffee. Gaming admission covers unlimited games (up to 3 hours). Regular events including board game meetups.",
-    booking: "Table booking recommended",
-    price: "Gaming: £7.50pp off-peak / £9.50pp peak. Plus food and drinks. Budget ~£35–55pp for an evening.",
-    drinks: "Craft beers, cocktails, wine, full food menu",
-    hours: "Mon 12pm–12am, Tue–Thu 11am–12am, Fri 11am–1am, Sat 10am–1am, Sun 10am–12am",
-    timeSlot: "Free to play at own pace (up to 3 hrs admission)",
-    vibe: "Relaxed and intimate — great for a low-key first date",
-    outfit: "Casual",
-    duration: "2–4 hours",
-    dayOrNight: "Day or night",
-    nearby: "Waterloo: inside Leake Street graffiti tunnel, 2 min from London Eye and South Bank. Near Waterloo, Southwark, and Lambeth North stations.",
-    website: "https://draughtslondon.com/",
-    instagram: "https://www.instagram.com/draughtslondon/",
-    status: "todo",
-    x: 340, y: 188
-  },
-  {
-    id: 14,
-    name: "The Black Dog",
-    area: "Vauxhall Walk, Vauxhall",
-    areaGroup: "South London",
-    category: "pub",
-    shortDesc: "The Taylor Swift pub. Victorian corner pub in Vauxhall name-dropped in 'The Tortured Poets Department'. Now a Swiftie pilgrimage.",
-    fullDesc: "A charming Victorian redbrick pub on the corner of Vauxhall Walk and Glasshouse Walk. Featured in Taylor Swift's 2024 song 'The Black Dog' from TTPD. Now a Swiftie destination with themed merchandise (pint glasses, tote bags, friendship bracelets), special Taylor-inspired cocktails, and Black Dog Lager and Stout. Semi-gastro pub — pleasant for dining or just drinks. Reservation recommended for dinner.",
-    booking: "Recommended for dinner, walk-in for drinks",
-    price: "Pub prices. Budget ~£30–50pp for food and drinks.",
-    drinks: "Full pub menu, house lager and stout, cocktails, food menu",
-    hours: "Standard pub hours",
-    timeSlot: "Total freedom",
-    vibe: "Quirky pilgrimage pub — great talking point on a date",
-    outfit: "Casual. Feel free to wear your Eras Tour merch.",
-    duration: "1.5–3 hours",
-    dayOrNight: "Day or night",
-    nearby: "112 Vauxhall Walk, SE11 5ER. 6 min walk from Vauxhall tube (Victoria line). Near Vauxhall Pleasure Gardens.",
-    website: "https://www.theblackdog.pub/",
-    instagram: "https://www.instagram.com/theblackdogvauxhall/",
-    status: "todo",
-    x: 315, y: 208
-  },
-  {
-    id: 15,
-    name: "The London Dungeon",
-    area: "County Hall, South Bank",
-    areaGroup: "South Bank",
-    category: "experience",
-    shortDesc: "Walk-through horror experience with live actors, rides and effects bringing London's dark history to life.",
-    fullDesc: "Immersive walk-through attraction in County Hall, South Bank. Live actors, special effects, and themed shows recreate scenes from London's gruesome past — Jack the Ripper, the Black Death, Sweeney Todd, and more. Includes the Drop Dead vertical drop ride. Experience lasts ~90 minutes. Optional 'Scream & Spirits' ticket includes a cocktail at the Victorian pub at the end. Minimum age 12 recommended.",
-    booking: "Pre-book online — cheaper and faster entry",
-    price: "Off-peak: ~£30 adult. Peak: ~£33 adult. Scream & Spirits adds ~£8. Budget ~£35–45pp.",
-    drinks: "Tavern bar at end of experience (if Scream & Spirits ticket)",
-    hours: "Daily ~10am–5pm (extended in peak season)",
-    timeSlot: "Booked timed entry, guided experience (~90 mins)",
-    vibe: "Spooky and theatrical — good laugh if you enjoy jump scares",
-    outfit: "Anything — but don't wear white if you scare easily",
-    duration: "2 hours including queuing",
-    dayOrNight: "Day",
-    nearby: "County Hall, just past Westminster Bridge. Steps from the London Eye, Aquarium, and Waterloo station. Right on the South Bank.",
-    website: "https://www.thedungeons.com/london/",
-    instagram: "https://www.instagram.com/londondungeon/",
-    status: "todo",
-    x: 330, y: 185
-  },
-  {
-    id: 16,
-    name: "Hokus Pokus Alchemy Lab",
-    area: "King's Cross / Bloomsbury",
-    areaGroup: "Kings Cross",
-    category: "speakeasy",
-    shortDesc: "Underground Victorian apothecary cocktail bar with steampunk design and 30+ botanical 'potions' made in-house.",
-    fullDesc: "Located beneath The Megaro Hotel at 1 Belgrove Street, King's Cross. A retro-futuristic steampunk engine room meets 19th century apothecary. Ceiling of copper pipes, steam valves, and dynamos. Over 30 cocktails made with house-distilled liqueurs, herbal infusions, and pure fruit extracts — served as 'prescriptions' and 'potions'. Categories include smokey, flamed, and tempered. Sister restaurant Magenta upstairs.",
-    booking: "Booking recommended, especially Fri/Sat. Groups 6+ must book.",
-    price: "Cocktails ~£13–16. No cover. Budget ~£50–70pp for an evening.",
-    drinks: "Cocktail bar only — no food menu (bar snacks may be available)",
-    hours: "Tue–Thu 5pm–12am, Fri–Sat 5pm–1am (closed Mon/Sun usually)",
-    timeSlot: "Timed table (1h45–2h30 depending on group size)",
-    vibe: "Intimate and dramatic — a proper hidden gem",
-    outfit: "Dress up — this place calls for it. Dark, mysterious, editorial.",
-    duration: "2–2.5 hours",
-    dayOrNight: "Night",
-    nearby: "1 Belgrove Street, WC1H 8AB. Steps from King's Cross St Pancras — ideal before or after Eurostar.",
-    website: "https://www.hokuspokus.co.uk/",
-    instagram: "https://www.instagram.com/hokuspokuskingscross/",
-    status: "todo",
-    x: 330, y: 130
-  },
-  {
-    id: 17,
-    name: "Flight Club Darts",
-    area: "Shoreditch / Bloomsbury / Victoria / Angel",
-    areaGroup: "City / Shoreditch",
-    category: "activity bar",
-    shortDesc: "Social darts with astrophysicist-designed auto-scoring technology, full food menu, and cocktails.",
-    fullDesc: "Social Darts at Flight Club uses patented dart-tracking cameras to auto-score games across fun multi-player formats (Cricket, Killer, Bermuda, Demolition). Oches (lanes) hold up to 15 players. No skills needed. Four London locations: Shoreditch, Bloomsbury, Victoria, and Angel. Full food menu — pizzas, sharing plates, burgers. Weekend Brunch Social: 2 hours + bottomless pizza + Prosecco. From £10pp.",
-    booking: "Booking essential for oches",
-    price: "£20pp off-peak / £40pp peak per hour (for the oche, shared across group). Budget ~£50–70pp with food and drinks.",
-    drinks: "Full cocktail menu, craft beer, wine, full food menu",
-    hours: "Daily ~midday–midnight",
-    timeSlot: "Booked oche session (60 or 90 mins)",
-    vibe: "Energetic and competitive — great for a date",
-    outfit: "Casual to smart casual",
-    duration: "2–3 hours",
-    dayOrNight: "Day or night",
-    nearby: "Shoreditch: Old Street. Bloomsbury: Holborn/New Oxford Street. Victoria: near Victoria station.",
-    website: "https://flightclubdarts.com/",
-    instagram: "https://www.instagram.com/flightclubdarts/",
-    status: "todo",
-    x: 443, y: 158
-  }
+// ─── DATA ───
+const catCol={"mini golf":"#D85A30","speakeasy":"#534AB7","activity bar":"#1D9E75","pub":"#888780","experience":"#D4537E","show":"#378ADD","immersive":"#BA7517","bowling":"#1D9E75","restaurant":"#639922","seasonal":"#63b3d4"};
+
+const catAccent={"mini golf":"#D85A30","speakeasy":"#534AB7","activity bar":"#1D9E75","pub":"#888780","experience":"#D4537E","show":"#378ADD","immersive":"#BA7517","bowling":"#1D9E75","restaurant":"#639922","seasonal":"#63b3d4"};
+
+const spots=[
+  {id:1,name:"Puttshack",area:"Bank / White City",ag:"City / Shoreditch",cat:"mini golf",short:"Tech-infused indoor mini golf with auto-scoring, neon vibes and a buzzing bar.",full:"The world's first super-tech indoor mini golf. Uses patented tracking tech to auto-score. Bank has 3 courses, White City has 4. Neon lighting, competitive fun, full restaurant + bar. Book online for £1 discount per game. Guests under 18 not permitted past 7pm.",booking:"Book online (recommended, £1 discount)",price:"£8.50–£14pp per round online. Budget ~£50–80pp with drinks and food.",drinks:"Full cocktail menu, 3 bars, full food restaurant",hours:"Mon–Thu 11am–9pm, Fri–Sat 11am–11pm, Sun 11am–11pm (approx)",slot:"Booked time slot, ~30 min per round per 2 players",vibe:"Day or night",outfit:"Casual-smart — energetic, anything goes",dur:"1.5–3 hrs",nearby:"Bank: steps from Bank/Monument stations, near the Gherkin. White City: inside Westfield Shopping Centre.",web:"https://www.puttshack.com/uk/",ig:"https://www.instagram.com/puttshackuk/",status:"todo",x:520,y:148},
+  {id:2,name:"West End Musicals",area:"West End / Theatre District",ag:"Soho / West End",cat:"show",short:"World-class musicals. 2026: Hamilton, Lion King, Wicked, Phantom, Paddington, Beetlejuice, Jesus Christ Superstar.",full:"Currently playing in 2026: Hamilton (Victoria Palace), The Lion King (Lyceum), Wicked (Apollo Victoria), Phantom of the Opera (His Majesty's Theatre — celebrating 40 years!), Mamma Mia (Novello), Paddington The Musical (Savoy), Avenue Q (Shaftesbury), Kinky Boots (Coliseum). Opening soon: Beetlejuice (Prince Edward, summer 2026), Jesus Christ Superstar starring Sam Ryder (London Palladium), Sinatra the Musical (Aldwych, June 2026).",booking:"Always book in advance — popular shows sell out weeks ahead",price:"£25–£150pp. Budget £60–100pp for decent seats.",drinks:"Theatre bars pre-show and at interval at all venues",hours:"Evening shows ~7:30pm. Matinees Sat/Sun ~2–3pm",slot:"Fixed time, 2–3 hrs with interval",vibe:"Night (or matinee afternoon)",outfit:"Smart casual to fully dressed up — it's the West End!",dur:"2.5–3 hrs",nearby:"Theatres cluster around Covent Garden, Shaftesbury Avenue, and the Strand. Easy from Leicester Square or Covent Garden tube.",web:"https://www.londonboxoffice.co.uk/all-london-shows/2026",ig:null,status:"todo",x:350,y:158},
+  {id:3,name:"Mayor of Scaredy Cat Town",area:"Spitalfields, E1",ag:"City / Shoreditch",cat:"speakeasy",short:"Enter through a Smeg fridge. Basement speakeasy under The Breakfast Club with character cocktails.",full:"Under The Breakfast Club on Artillery Lane. Say 'I'm here to see the Mayor' — they direct you to a Smeg fridge door. Moody basement bar with vintage furniture, exposed brick, Canadian whisky lodge vibe. Cocktails include Chiquita (whisky, Advocaat, banana) and Mayor's Tea Party (Earl Grey gin). Bottomless brunch Sat/Sun ~£39pp.",booking:"Reservation recommended, especially weekends",price:"Cocktails ~£12–14. Bottomless brunch £39pp. Budget ~£50–70pp.",drinks:"Cocktails, craft beer, wines, bar snacks, sharing plates",hours:"Mon–Thu 5pm–12am, Fri 3pm–12am, Sat 12pm–12am, Sun 12pm–10:30pm",slot:"Table time limit (~2 hrs), your own pace within",vibe:"Night",outfit:"Smart casual to vintage-chic",dur:"1.5–2.5 hrs",nearby:"Steps from Liverpool Street station. Near Shoreditch High Street, Spitalfields Market, Brick Lane.",web:"https://www.thebreakfastclubcafes.com/mayor-of-scaredy-cat-town/",ig:"https://www.instagram.com/mayorofscaredy/",status:"todo",x:545,y:146},
+  {id:4,name:"Bunga 90",area:"Drury Lane, Covent Garden",ag:"Soho / West End",cat:"activity bar",short:"Immersive 90s bar: private karaoke, free arcade games, cocktails in Nokia phones, American pizza.",full:"Enter through a flickering Blockbuster-style video store on Drury Lane. Multiple karaoke zones (private rooms and bar-top), free-to-play arcade games (Jurassic Park pinball, jumbo Game Boys, Super Nintendos), neon rave loos, and cocktails served from Nokia phones or Britney's head. Pizzas served all night. Open Mon–Sun.",booking:"Recommended, walk-ins welcome",price:"Free entry. Cocktails ~£12–16. Pizza ~£14–22. Budget ~£50–70pp.",drinks:"Full cocktail menu, bottomless brunch option, full pizza kitchen",hours:"Mon–Sun (alcohol licence until 2am)",slot:"Total freedom — no time limits",vibe:"Night",outfit:"Fun casual — lean into the 90s theme!",dur:"2–4 hrs",nearby:"Drury Lane — between Covent Garden and Holborn tube. Near Royal Opera House, plenty of dinner options nearby.",web:"https://www.bunga90.com/",ig:"https://www.instagram.com/wearebunga90/",status:"todo",x:375,y:153},
+  {id:5,name:"All Star Lanes",area:"Brick Lane / Holborn / White City / Stratford",ag:"City / Shoreditch",cat:"bowling",short:"Retro American-themed luxury bowling with karaoke booths, cocktails, and full food menu.",full:"Vintage Americana meets boutique bowling. 4 London locations. Retro-inspired lanes, cocktail bars, private karaoke booths (up to 14 people), and arcade games. American food — burgers, hot dogs, loaded nachos. Brick Lane is most Shoreditch-cool; Holborn most central.",booking:"Advance booking essential at peak times",price:"Bowling £9.50–£14pp. Karaoke ~£12pp/hr. Budget ~£60–80pp.",drinks:"Full cocktail bar, wine, craft beers, full American food menu",hours:"Mon–Sun from midday (~11pm–12am closing)",slot:"Booked time slots for bowling and karaoke",vibe:"Day or night",outfit:"Casual — comfy shoes for bowling",dur:"2–3 hrs",nearby:"Brick Lane: Shoreditch/East London. Holborn: central near Covent Garden. Stratford/White City: Westfield.",web:"https://www.allstarlanes.co.uk/",ig:"https://www.instagram.com/allstarlanes/",status:"todo",x:555,y:162},
+  {id:6,name:"Swingers Crazy Golf",area:"West End, near Oxford Circus",ag:"Soho / West End",cat:"mini golf",short:"1920s English seaside-themed crazy golf with cocktail bars, street food, and carnival games.",full:"West End only (City location closed early 2025). Located near Oxford Circus. Belle Époque-inspired indoor seaside funfair with two 9-hole courses (Big Wheel and Helter Skelter). Four cocktail bars and street food (pizza, tacos, burgers, donuts). Plus carnival games — Skeeball, Down-the-Clown, Water Gun Fun.",booking:"Pre-booking strongly recommended",price:"From £12pp (off-peak) to £19pp (golf + carnival games). Budget ~£50–70pp.",drinks:"4 cocktail bars, multiple street food vendors",hours:"Daily — check website for times",slot:"Booked tee time, self-paced once started",vibe:"Day or night",outfit:"Fun casual",dur:"2–3 hrs",nearby:"John Prince's Street, just off Oxford Circus. Near Regent Street and Carnaby Street.",web:"https://www.swingers.club/uk",ig:"https://www.instagram.com/swingersclub/",status:"todo",x:320,y:150},
+  {id:7,name:"HiddenCity",area:"Multiple starts: South Kensington, Southbank, Marylebone, Strand",ag:"South Bank",cat:"experience",short:"City-wide treasure hunt on your phone — solve clues, uncover secret London. Themes: Sherlock, Bond 007, Alice in Wonderland.",full:"Self-guided adventure game across London streets. Clues sent to your phone as you walk. Stories include Moriarty's Game (Sherlock), 007 Shadow of Spectre, The Hunt for the Cheshire Cat, and The Enchanted Mirror. Takes 3–4 hours with built-in pub break points. Teams of 2–5. Fully flexible booking — change dates, add players, or full refund.",booking:"Book online, fully flexible cancellation",price:"£19–£29.50pp. Budget extra for pub stops en route.",drinks:"Built-in pub and café break points throughout",hours:"Daily, start times from 10am (latest varies by experience)",slot:"Booked start time, completely self-paced",vibe:"Day",outfit:"Comfortable walking shoes — you cover a lot of ground",dur:"3–4 hrs",nearby:"Starts vary: South Kensington (near V&A), Southbank, Marylebone, or the Strand.",web:"https://www.inthehiddencity.com/",ig:"https://www.instagram.com/inthehiddencity/",status:"todo",x:305,y:178},
+  {id:8,name:"Cahoots",area:"Kingly Court, Soho / Borough Yards, SE1",ag:"Soho / West End",cat:"speakeasy",short:"1940s underground speakeasy in a disused Soho tube station. Swing bands, cocktails, wartime atmosphere.",full:"Enter via 'To the Trains' in Kingly Court, Soho. Doorman in 1940s costume, ask for the Captain. Three spaces: Northbound Platform, Ticket Hall & Southbound Platform. Cocktails include the Cahooch (rum, bourbon, Cointreau, vermouth). Weekends: live swing bands, DJs, piano singalongs. New Cahoots Postal Office in Borough Yards has a pneumatic cocktail delivery system.",booking:"Booking essential for evenings and weekends",price:"Cocktails ~£14–16. Sat package £55pp (welcome drink + 2 cocktail rounds + sandwich + chips + brownie). Budget ~£60–80pp.",drinks:"Full cocktail bar, bar snacks, canapes, desserts",hours:"Mon–Wed 5pm–1am, Thu–Fri 4pm–2am, Sat 2pm–3am, Sun 3pm–12am",slot:"Timed table reservation (~2 hrs)",vibe:"Night",outfit:"Dress up — 40s-inspired or smart evening wear. This is one to look your best for.",dur:"2–3 hrs",nearby:"Kingly Court, off Carnaby Street. Near Oxford Circus, Regent Street, and Soho restaurants.",web:"https://www.cahoots.co.uk/",ig:"https://www.instagram.com/cahoots_london/",status:"todo",x:335,y:155},
+  {id:9,name:"Clays Bar",area:"City (Moorgate) / Canary Wharf / Soho (Brewer St)",ag:"City / Shoreditch",cat:"activity bar",short:"Virtual clay target shooting bar with 4K screens, clarified cocktails on tap, and sharing plates.",full:"Virtual clay pigeon shooting on massive 4K screens using tech-tracked guns. Multiple shooting pegs, private rooms available. City location 3 min from Moorgate. Also Canary Wharf and Soho (Brewer St). Silver package: £76pp for 3 hrs gameplay + 2 hrs unlimited drinks + food. Very photogenic.",booking:"Booking strongly recommended",price:"Packages from ~£55pp. Silver package £76pp (unlimited drinks + food included).",drinks:"Clarified cocktails on tap, craft beers, wines, sharing plates",hours:"Wed–Sat from ~5pm, closes ~1–2am",slot:"Booked session, self-paced within",vibe:"Night",outfit:"Smart casual",dur:"2–3 hrs",nearby:"City: 3 min walk from Moorgate station, near Barbican and Liverpool Street.",web:"https://clays.bar/",ig:"https://www.instagram.com/clays.bar/",status:"todo",x:528,y:150},
+  {id:10,name:"Gravity MAX Wandsworth",area:"Southside Shopping Centre, Wandsworth High St",ag:"South London",cat:"activity bar",short:"85,000 sq ft mega venue: e-karting, AR bowling, VR, urban golf, arcade, esports, sports bar.",full:"London's biggest all-action entertainment complex over 3 floors at Southside Shopping Centre. Ground floor: Japanese e-karts and Hologate VR. First floor: massive FunBox arcade. Top floor: AR bowling (14 lanes), AR darts, Urban Street Golf, Shuffleboard, Immersive Gamebox, and Esports Arena. Newton's Sports Bar and food hall on site.",booking:"Booking recommended per activity",price:"~£12–15pp per activity. Budget £50–80pp for a big session.",drinks:"Newton's Sports Bar, food hall on site",hours:"Mon–Thu 11am–10pm, Fri 11am–11pm, Sat 10am–11pm, Sun 10am–10pm",slot:"Mix of booked slots (e-karts, bowling) and open access",vibe:"Day or night",outfit:"Comfy and casual",dur:"3–5 hrs",nearby:"Wandsworth High Street, Southside Shopping Centre. Near Wandsworth Town rail station.",web:"https://gravity-global.com/max/wandsworth/",ig:"https://www.instagram.com/gravityglobal/",status:"todo",x:348,y:240},
+  {id:11,name:"Fairgame",area:"Canary Wharf / St Paul's (One New Change)",ag:"Canary Wharf",cat:"activity bar",short:"Adults-only funfair with tech-powered fairground games, leaderboards, street food, and cocktails.",full:"Classic fairground games wired to live leaderboards via RFID. Canary Wharf has 9 games; St Paul's City has 12 brand-new exclusive games including Beaky Finders (world's biggest indoor hook-a-duck) and OAP-RIX (Mario Kart meets bingo). Street food from Burger&Beyond, Alby's Pizza, Le Bab. Prosecco-infused candyfloss.",booking:"Booking essential, especially weekends",price:"£22–£25pp per 90-min session. Budget ~£50–70pp.",drinks:"Full cocktail bars, craft beers, multiple street food vendors",hours:"Tue–Wed 11:30am–12am, Thu–Fri 11:30am–1am, Sat 10:30am–1am, Sun 11:30am–12am (closed Mon)",slot:"90-minute play session, timed",vibe:"Day or night",outfit:"Fun casual",dur:"2–3 hrs",nearby:"Canary Wharf: DLR/Jubilee line. City/St Paul's: steps from St Paul's Cathedral and One New Change.",web:"https://www.wearefairgame.com/",ig:"https://www.instagram.com/wearefairgame/",status:"todo",x:598,y:160},
+  {id:12,name:"The Thieves (Four Thieves)",area:"Lavender Gardens, Battersea, SW11",ag:"South London",cat:"pub",short:"Epic Battersea pub-playground with arcade, karaoke, RC car racing, VR, live events, gin yard, micro-brewery.",full:"500-capacity Victorian pub re-launched as an adult playground. Three floors: full pub kitchen (burgers, sourdough pizza, Sunday roasts), Gin Yard (70+ gins), tap room with house-brewed ales, and The Thieves Gambit arcade (darts, pool, RC racing, Mario Kart, House of the Dead). Regular live events: ABBA parties, 90s pop nights, bingo, burlesque, comedy and karaoke.",booking:"Walk-in for pub. Book for specific events/karaoke.",price:"Free entry. Budget ~£40–60pp for drinks, food, and arcade credits.",drinks:"Full pub kitchen (pizza, burgers, roasts), 70+ gins, house-brewed ales, cocktails",hours:"Mon–Thu 11am–12am, Fri–Sat 11am–2am, Sun 11am–10pm",slot:"Total freedom — pub format",vibe:"Day or night",outfit:"Smart casual (Fri/Sat: no sportswear)",dur:"2–4 hrs",nearby:"51 Lavender Gardens, SW11 1DJ. Short walk from Clapham Junction rail. Close to Battersea Power Station.",web:"https://www.thethieves.pub/",ig:"https://www.instagram.com/thethievespub/",status:"todo",x:352,y:234},
+  {id:13,name:"Draughts Board Game Café",area:"Leake Street (Waterloo) / Olympic Park (Stratford)",ag:"South Bank",cat:"activity bar",short:"London's original board game café with 1,000+ games, craft beer, cocktails and full food menu.",full:"London's first board game café. Waterloo: inside the Leake Street graffiti tunnel under Waterloo station — very cool. Stratford: at Queen Elizabeth Olympic Park. 1,000+ games — staff help you pick. Full food menu, craft beers, cocktails. Great for a relaxed first date. Gaming sessions up to 3 hrs.",booking:"Table booking recommended",price:"Gaming £7.50pp off-peak / £9.50pp peak. Budget ~£35–55pp.",drinks:"Craft beers, cocktails, wine, full food menu",hours:"Mon 12pm–12am, Tue–Thu 11am–12am, Fri 11am–1am, Sat 10am–1am, Sun 10am–12am",slot:"Up to 3 hrs at own pace",vibe:"Day or night",outfit:"Casual",dur:"2–4 hrs",nearby:"Waterloo: inside Leake Street, 2 min from London Eye and South Bank. Stratford: near Westfield.",web:"https://draughtslondon.com/",ig:"https://www.instagram.com/draughtslondon/",status:"todo",x:420,y:192},
+  {id:14,name:"The Black Dog",area:"112 Vauxhall Walk, Vauxhall, SE11",ag:"South London",cat:"pub",short:"The Taylor Swift pub — Victorian corner pub in Vauxhall name-dropped in 'The Tortured Poets Department'.",full:"A charming Victorian redbrick pub at 112 Vauxhall Walk. Featured in Taylor Swift's 2024 song 'The Black Dog' (TTPD). Now a Swiftie destination with themed merch — pint glasses, tote bags, friendship bracelets (£55 bundle), exclusive Black Dog Lager and Stout, and Taylor-inspired cocktails. Semi-gastro pub — great for dinner or just drinks. Queue at peak times.",booking:"Recommended for dinner. Walk-in for drinks.",price:"Pub prices. Budget ~£30–50pp.",drinks:"Full pub food menu, Black Dog Lager and Stout, cocktails",hours:"Standard pub hours (check website)",slot:"Total freedom",vibe:"Day or night",outfit:"Casual. Eras Tour merch encouraged!",dur:"1.5–3 hrs",nearby:"6-min walk from Vauxhall tube (Victoria line). Near Vauxhall Pleasure Gardens.",web:"https://www.theblackdog.pub/",ig:"https://www.instagram.com/theblackdogvauxhall/",status:"todo",x:378,y:213},
+  {id:15,name:"The London Dungeon",area:"County Hall, South Bank, SE1",ag:"South Bank",cat:"experience",short:"Walk-through horror experience with live actors, rides, and effects bringing London's dark history to terrifying life.",full:"County Hall, SE1 7PB. Walk-through attraction with live actors, special effects, and shows: Jack the Ripper, Black Death, Sweeney Todd, Guy Fawkes and more. Includes the Drop Dead vertical drop ride (~3 storeys). ~90 mins total. 'Scream & Spirits' ticket upgrade includes a cocktail at The Tavern at the end. Minimum age 12 recommended.",booking:"Pre-book online — cheaper and faster entry",price:"Off-peak ~£30 adult. Peak ~£33. Scream & Spirits adds ~£8. Budget ~£35–45pp.",drinks:"Tavern bar at end of experience (Scream & Spirits upgrade only)",hours:"Daily ~10am–5pm (extended peak season up to 8pm)",slot:"Booked timed entry, guided experience (~90 mins)",vibe:"Day",outfit:"Anything — be ready for jump scares!",dur:"2 hrs including queuing",nearby:"County Hall, steps from the London Eye and Waterloo station. Right on the South Bank.",web:"https://www.thedungeons.com/london/",ig:"https://www.instagram.com/londondungeon/",status:"todo",x:400,y:187},
+  {id:16,name:"Hokus Pokus Alchemy Lab",area:"1 Belgrove Street, King's Cross, WC1H",ag:"Kings Cross",cat:"speakeasy",short:"Underground Victorian apothecary cocktail bar — steampunk design, 30+ botanical 'potions' made in-house.",full:"Beneath The Megaro Hotel at 1 Belgrove Street. Retro-futuristic steampunk engine room meets 19th century apothecary. Ceiling of copper pipes, steam valves, dynamos. 30+ cocktails made with house-distilled liqueurs, herbal infusions, and fruit extracts — served as 'prescriptions' and 'potions' in categories: smokey, flamed, tempered. Sister restaurant Magenta upstairs.",booking:"Booking recommended, especially Fri/Sat. Groups 6+ must book ahead.",price:"Cocktails ~£13–16. No cover charge. Budget ~£50–70pp.",drinks:"Cocktail bar, bar snacks",hours:"Tue–Thu 5pm–12am, Fri–Sat 5pm–1am (closed Mon/Sun usually)",slot:"Timed table (1h45–2h30 depending on group size)",vibe:"Night",outfit:"Dress up — dark, editorial, dramatic",dur:"2–2.5 hrs",nearby:"1 Belgrove Street, WC1H 8AB. Steps from King's Cross St Pancras — ideal before or after Eurostar.",web:"https://www.hokuspokus.co.uk/",ig:"https://www.instagram.com/hokuspokuskingscross/",status:"todo",x:405,y:130},
+  {id:17,name:"Flight Club Darts",area:"Shoreditch / Bloomsbury / Victoria / Angel",ag:"City / Shoreditch",cat:"activity bar",short:"Social darts with auto-scoring tech, fun multi-player game modes, full food menu and cocktails.",full:"Patented dart-tracking cameras auto-score across fun formats (Cricket, Killer, Bermuda, Demolition). Oches hold up to 15. Four London locations: Shoreditch, Bloomsbury, Victoria, Angel. Full food menu — pizzas, burgers, sharing plates. Weekend Brunch Social: 2 hrs + bottomless pizza + Prosecco. From £10pp.",booking:"Booking essential for oches",price:"£20pp off-peak / £40pp peak per hr (per oche, shared). Budget ~£50–70pp.",drinks:"Full cocktail menu, craft beer, wine, full food menu",hours:"Daily ~midday–midnight",slot:"Booked oche (60 or 90 mins)",vibe:"Day or night",outfit:"Casual to smart casual",dur:"2–3 hrs",nearby:"Shoreditch: near Old Street. Bloomsbury: near Holborn. Victoria: Victoria station.",web:"https://flightclubdarts.com/",ig:"https://www.instagram.com/flightclubdarts/",status:"todo",x:553,y:158},
+  {id:18,name:"Nightjar",area:"129 City Road, Shoreditch / Old Street",ag:"City / Shoreditch",cat:"speakeasy",short:"One of the world's best bars. 1920s jazz-age speakeasy with live music nightly from 9pm. Consistently top-ranked globally.",full:"129 City Road, EC1V 1JB. Basement bar behind an unassuming black door near Old Street roundabout. Art Deco interior — wood panelling, candlelit tables, vintage lighting, mirrored murals. Award-winning cocktails served in era-inspired menus. Live jazz, blues, swing, ragtime every night from 9pm (three sets: 9pm, 10:15pm, midnight Fri/Sat). Cover charge £6–10pp goes directly to musicians. World's 50 Best Bars — ranked 2nd globally in 2013 and still legendary.",booking:"Booking essential — books 90 days in advance. Very hard to walk in.",price:"Cocktails ~£14–18. Cover charge £6–10pp. Min spend £20pp/hr. Budget ~£70–100pp.",drinks:"Award-winning cocktails, extensive vintage spirits, tapas and bar snacks",hours:"Sun–Wed 6pm–1am, Thu 6pm–2am, Fri–Sat 6pm–3am",slot:"Timed table reservation",vibe:"Night",outfit:"Dress up — Roaring 20s inspired is perfect. This is a special occasion bar.",dur:"2.5–4 hrs",nearby:"129 City Road, EC1V 1JB. 5-min walk from Old Street roundabout (exit 2).",web:"https://www.barnightjar.com/",ig:"https://www.instagram.com/nightjar_bar/",status:"todo",x:537,y:138},
+  {id:19,name:"Roxy Ball Room",area:"St Mary Axe, City (next to the Gherkin)",ag:"City / Shoreditch",cat:"activity bar",short:"Crazy Pool (pool meets crazy golf), tech darts, duck pin bowling, curling, karaoke, beer pong — two floors of booze and ball games.",full:"St Mary Axe, EC3A (next to the Gherkin). Two floors with: Crazy Pool (Roxy's exclusive pool-meets-crazy-golf), American pool, tech darts, ice-free curling, duck pin bowling, ping pong, beer pong, karaoke, and Virtual Sharp Shooter. Bottomless Debrief/Brunch package: £42pp for 90 mins unlimited games + American-style plates + bottomless drinks (+ £6 for cocktails).",booking:"Booking recommended",price:"Games from ~£14pp. Bottomless package: £42pp. Budget ~£50–70pp.",drinks:"Full cocktail bar, beers, American-style food",hours:"Daily — check website",slot:"Booked game sessions or packages",vibe:"Day or night",outfit:"Casual",dur:"2–3 hrs",nearby:"St Mary Axe, EC3A. Steps from Liverpool Street and Aldgate. Opposite the Gherkin.",web:"https://roxyleisure.co.uk/location/london-st-mary-axe/",ig:"https://www.instagram.com/roxyleisureuk/",status:"todo",x:530,y:152},
+  {id:20,name:"Electric Shuffle",area:"10 Bermondsey Street, London Bridge, SE1",ag:"South Bank",cat:"activity bar",short:"Electric shuffleboard under the arches of London Bridge. 4 scoring game modes, cocktails and sourdough pizza.",full:"10 Bermondsey Street, SE1 2ER. Under the arches of London Bridge. Ten electric shuffleboards across two stunning bars. Shuffleboard with 4 multiplayer instant-scoring games for groups of 2–32. Weekend Brunch Social: 2 hrs bottomless sourdough pizza + Prosecco/beer + DJs. Open daily from 11:30am.",booking:"Booking recommended",price:"£10pp per 90 mins. Budget ~£40–60pp with food and drinks.",drinks:"Full cocktail bars, sourdough pizza, snacks",hours:"Daily 11:30am–10:45pm (11:45pm Fri/Sat)",slot:"Booked lane, 90-min session",vibe:"Day or night",outfit:"Casual-smart",dur:"2–3 hrs",nearby:"10 Bermondsey St, SE1 2ER. Steps from London Bridge station. Near Borough Market, The Shard, and Cahoots Postal Office.",web:"https://electricshuffle.com/uk/london",ig:"https://www.instagram.com/electricshuffle/",status:"todo",x:472,y:198},
+  {id:21,name:"Coppa Club Tower Bridge",area:"Three Quays Walk, near Tower Bridge",ag:"City / Shoreditch",cat:"restaurant",short:"Riverside restaurant with year-round heated igloos overlooking Tower Bridge and the Shard.",full:"3 Three Quays Walk, EC3R 6AH. 9 transparent igloo pods on the riverside terrace with views of Tower Bridge, the Shard, and HMS Belfast. All-day European-inspired menu: breakfast, brunch, pizza (from £9), grilled mains (from £14). Off-peak (Mon–Fri until 6:30pm): £55pp min spend. Peak (after 6:30pm + weekends): £150/igloo min spend. One igloo always for walk-ins. Groups of 8 get private igloo.",booking:"Book well in advance — igloos fill up weeks ahead",price:"Mains £14–30. Off-peak min spend £55pp. Peak £150/igloo. Budget ~£55–80pp.",drinks:"Full cocktail bar, wine, beers, cocktails, full food menu",hours:"Daily (check website)",slot:"Restaurant format — flexible",vibe:"Day or night",outfit:"Smart casual to elegant — a special occasion venue",dur:"1.5–2.5 hrs",nearby:"Steps from Tower Hill tube and Tower of London. 5 min to London Bridge.",web:"https://www.coppaclub.co.uk/tower",ig:"https://www.instagram.com/coppaclub/",status:"todo",x:513,y:178},
+  {id:22,name:"Tap on the Line",area:"Kew Gardens Station, Richmond",ag:"South London",cat:"pub",short:"London's only pub on a tube station platform. Victorian charm at Kew Gardens Station.",full:"Fuller's pub built inside Kew Gardens District Line station — claims to be the only pub on a tube platform in London. The space is the station's original 'timber steaming room'. Vintage railway decor, antique clock, glazed tiles. Full food menu (brunch, pub classics, Sunday roast). Beautiful atrium for evening dining.",booking:"Book for dinner, walk-in for drinks",price:"Standard pub prices. Budget ~£30–50pp.",drinks:"Fuller's ales, cocktails, full pub food menu",hours:"Mon–Sat 10am–11pm, Sun 10am–10:30pm",slot:"Total freedom — pub format",vibe:"Day or night",outfit:"Casual",dur:"1.5–3 hrs",nearby:"Kew Gardens tube (District Line). Perfect combined with a walk through Kew Gardens.",web:"https://www.tapontheline.co.uk/",ig:null,status:"todo",x:175,y:252},
+  {id:23,name:"Discount Suit Company",area:"29A Wentworth Street, Spitalfields, E1",ag:"City / Shoreditch",cat:"speakeasy",short:"Hidden basement cocktail bar in a former tailor's storeroom. Bare brick, exposed rafters, Northern Soul soundtrack.",full:"29A Wentworth Street, E1. Just off Petticoat Lane Market near Liverpool Street. Hidden entrance — spot the small black door at street level, descend narrow stairs to the storeroom of an old suiting warehouse. Exposed brick walls, reclaimed wood bar (inspired by old cloth-cutting tables). Named after the sign above the door. Top 50 London bars. Northern Soul soundtrack.",booking:"Book Sun–Wed. Walk-in Thu–Sat (can get busy).",price:"Cocktails ~£12–14. Budget ~£40–60pp.",drinks:"Cocktails, beers, wine, spirits, cheese boards",hours:"Mon–Tue 5pm–11pm, Wed 5pm–12am, Thu 2pm–12am, Fri–Sat 2pm–1am, Sun 5pm–11pm",slot:"Walk-in or book a table (Sun–Wed)",vibe:"Night",outfit:"Casual cool or smart casual",dur:"1.5–2.5 hrs",nearby:"Wentworth Street, E1 7TB. Steps from Liverpool Street and Aldgate East. Near Spitalfields Market and Brick Lane.",web:"https://discountsuitcompany.co.uk/",ig:null,status:"todo",x:548,y:148},
+  {id:24,name:"Bounce Ping Pong",area:"Farringdon (original) / Old Street / Battersea Power Station",ag:"City / Shoreditch",cat:"activity bar",short:"Ping pong bar on the site where table tennis was invented in 1901. Wood-fired pizzas, craft cocktails, AI-powered tables.",full:"121 Holborn, EC1N 2TD — built on the verified site where Ping Pong was patented by Jaques and Son in 1901. 17 bespoke ping pong tables, wood-fired pizza menu, cocktail bar with DJs. Also has Ping Pong X tables with AI auto-scoring. Private Jaques Room with tables + karaoke. Also at Old Street (241 Old Street) and Battersea Power Station.",booking:"Booking recommended for tables",price:"30 min: ~£11–15.50. 60 min: ~£21–29.50 (per table). Budget ~£50–70pp.",drinks:"Craft cocktails, beers, wine, wood-fired pizza, bar bites",hours:"Mon–Wed 4:30pm–11pm, Thu 1:30pm–12am, Fri 1:30pm–1am, Sat 11:30am–1am, Sun 11:30am–10pm",slot:"Booked table sessions (30 or 60 min)",vibe:"Day or night",outfit:"Casual",dur:"2–3 hrs",nearby:"121 Holborn, EC1N 2TD. 3-min walk from Chancery Lane or Farringdon stations.",web:"https://www.bouncepingpong.com/",ig:"https://www.instagram.com/bouncepingpong/",status:"todo",x:453,y:152},
+  {id:25,name:"Hijingo",area:"90 Worship Street, Shoreditch, EC2A",ag:"City / Shoreditch",cat:"immersive",short:"Futuristic multi-sensory bingo — stadium lighting, Hijingobot dancers, cash jackpots and holidays as prizes.",full:"90 Worship Street, EC2A 2BA. Enter through Lucky Cat Bar (Tokyo-inspired dystopian bar), then follow the music into the Hijingo room. Six rounds of bingo with stadium-grade lighting, giant screens, robot dancers, and chances to win cash jackpots or holidays. Asian-inspired street food. Packages: £35–59pp. Bottomless Brunch Sat/Sun. Late-night DJs after bingo Thu–Sat.",booking:"Pre-booking essential",price:"Standard game ~£16pp. Packages £35–59pp (drinks + food included). Budget ~£50–70pp.",drinks:"Full cocktail bar, beers, Asian-inspired street food (edamame, bao, tacos, burgers)",hours:"Daily evenings and weekend brunches — check website for show times",slot:"Fixed show times, booked tickets",vibe:"Night",outfit:"Fun and colourful — go all out",dur:"2.5–3.5 hrs",nearby:"Worship Street, Shoreditch. Near Liverpool Street and Old Street.",web:"https://www.hijingo.com/",ig:"https://www.instagram.com/hijingobingo/",status:"todo",x:545,y:142},
+  {id:26,name:"Roller Nation",area:"117 Bruce Grove, Tottenham, N17",ag:"North London",cat:"bowling",short:"London's premier roller disco — themed club nights, diner bar, outdoor garden. Skate hire included, no hourly limit.",full:"117 Bruce Grove, N17 6UR, Tottenham. Purpose-built roller rink with themed club nights every week: Friday club nights (disco vibe), queer nights, Big Cheese karaoke roller disco, and more. Diner and bar area. Outdoor garden space. Skate hire included in ticket price. No hourly limit on night sessions. Open Thu–Sun.",booking:"Book online, recommended to avoid disappointment",price:"From ~£15pp. Budget ~£25–45pp with food and drinks.",drinks:"Licensed bar, diner food",hours:"Thu–Sun from early evening (Fri/Sat until late)",slot:"Session booking for club nights",vibe:"Night",outfit:"Roller disco glam — legwarmers, 80s-inspired, sparkles welcome",dur:"2–4 hrs",nearby:"117 Bruce Grove, Tottenham (Overground from Liverpool Street, ~20 mins — Seven Sisters line).",web:"https://rollernation.com/",ig:"https://www.instagram.com/rollernation/",status:"todo",x:468,y:62},
+  {id:27,name:"Tattershall Castle",area:"Victoria Embankment (moored opposite London Eye)",ag:"South Bank",cat:"pub",short:"Floating pub on the Thames opposite the London Eye. 1934 paddle steamer turned bar and restaurant.",full:"Victoria Embankment, SW1A 2HR. Built 1934, running as a bar since 1981. Multiple rooms: Wardroom (real ales, river views), Lounge, Bridge (private hire), Stateroom. Comedy nights every week (Tue, Fri, Sat). Jazz first Friday monthly. Monthly pub quiz. Steamers Nightclub on board Fri–Sat until 3am. Fish and chips on deck. Views of Westminster and the London Eye.",booking:"Walk-in or book for dining. Book for comedy nights.",price:"Standard pub prices. Budget ~£30–50pp.",drinks:"Real ales, cocktails, full pub food, fish & chips",hours:"Mon–Tue 11am–11pm, Fri 11am–2am, Sat 10am–3am, Sun 11am–10:30pm (closed Wed/Thu)",slot:"Total freedom",vibe:"Day or night",outfit:"Casual",dur:"2–3 hrs",nearby:"Victoria Embankment, between Westminster and Embankment tube stations. Opposite the London Eye.",web:"https://www.thetattershallcastle.co.uk/",ig:null,status:"todo",x:382,y:178},
+  {id:28,name:"Immersive Gamebox",area:"Southbank, SE1 / Shoreditch / Gravity Wandsworth",ag:"South Bank",cat:"activity bar",short:"Private digital Gamebox rooms — projection mapping, motion sensors. Play Squid Game, Ghostbusters, Batman and more.",full:"83 Scoresby Street, SE1 (2 min from Southwark tube). Private Gameboxes for groups of 2–6. Rooms use projection mapping, touch screens, motion tracking and surround sound. Games: Squid Game, Ghostbusters, Batman AR, Tetris, Paw Patrol, Floor is Lava, Aliens Aptitude Test, Soccer Arcade. Packages: Level 0 (£30pp, 1hr), Level 1 (£42pp + 1 drink), Level 2 (£60pp + 2 hrs + private area + 2 drinks), Level 3 (£69pp + pizza + 3 drinks).",booking:"Book online",price:"£30–69pp depending on package. Budget ~£35–70pp.",drinks:"Drinks available on site",hours:"Daily — check website",slot:"Booked 60-min private session",vibe:"Day or night",outfit:"Anything — you'll be active",dur:"1.5–2.5 hrs",nearby:"Southbank: 2 min from Southwark tube, near Tate Modern and Borough Market.",web:"https://www.immersivegamebox.com/",ig:"https://www.instagram.com/immersivegamebox/",status:"todo",x:435,y:197},
+  {id:29,name:"Mr Fogg's",area:"Covent Garden / Mayfair / Soho (multiple venues)",ag:"Soho / West End",cat:"pub",short:"9 themed Victorian adventure bars — Gin Parlour, Society of Exploration speakeasy, Residence, Pawnbrokers.",full:"9 uniquely-themed bars all inspired by Phileas Fogg. Highlights: Society of Exploration (1a Bedford Street, Covent Garden — automated Negroni machine, Victorian train carriage murder mystery £40pp), Gin Parlour (200+ gins, Gin Safari, Covent Garden), Residence (Mayfair — Tipsy Tea experience £40pp Sat/Sun, Champagne + gin + sandwiches + cakes). All with extraordinary Victorian decor.",booking:"Booking recommended. Experiences must be pre-booked.",price:"Cocktails ~£13–17. Tipsy Tea/Murder Mystery £40pp. Budget ~£50–80pp.",drinks:"Full cocktail menus, 200+ gins, small plates",hours:"Varies by venue — roughly evenings Mon–Sun",slot:"Timed table or experience bookings",vibe:"Night",outfit:"Smart casual — Victorian explorer aesthetic",dur:"2–3 hrs",nearby:"Covent Garden venues near Leicester Square. Mayfair near Bond Street.",web:"https://www.mr-foggs.com/",ig:"https://www.instagram.com/mrfoggs/",status:"todo",x:358,y:160},
+  {id:30,name:"Winter Wonderland",area:"Hyde Park, W2 (seasonal: Nov–Jan)",ag:"Soho / West End",cat:"seasonal",short:"Massive festive extravaganza in Hyde Park. Ice rink, Bar Ice, Christmas markets, Cirque Berserk, Giant Wheel.",full:"Annual event in Hyde Park. Expected ~13 Nov 2026–1 Jan 2027. Highlights: UK's largest outdoor ice rink (45-min sessions, £11.50–£17.50), Bar Ice (everything made of ice at -10°C, includes cocktail, £15.50–£18), Magical Ice Kingdom (500 tonnes of ice/snow), Giant Wheel (£8–£11), Cirque Berserk show (£12.50–£18). Hundreds of food and drink stalls. London Christmas Market. Entry: free off-peak, £5 standard, £7.50 peak (all require booking).",booking:"Entry ticket required — pre-book online. Peak slots sell out.",price:"Entry free–£7.50. Ice rink £11.50–£17.50. Giant Wheel £8–£11. Bar Ice £15.50–£18. Budget £30–80pp depending on activities.",drinks:"Hundreds of food and drink stalls, Après-ski bars, mulled wine",hours:"Daily 10am–10pm (some exceptions), closed Christmas Day",slot:"Booked timed entry, then free to roam until close",vibe:"Day or night (evenings magical with lights)",outfit:"Wrap up warm — layers, festive jumpers, a nice coat",dur:"3–6 hrs",nearby:"Hyde Park, South-East corner. Nearest tube: Hyde Park Corner, Marble Arch, or Green Park (step-free access).",web:"https://hydeparkwinterwonderland.com/",ig:"https://www.instagram.com/wwinterwonderland/",status:"wishlist",x:270,y:162},
+  {id:32,name:"Dabbers Social Bingo",area:"City of London, EC1",ag:"City / Shoreditch",cat:"immersive",short:"Social bingo with drag queen hosts, DJs, big prizes, cocktails and bottomless options.",full:"Dedicated social bingo venue in the City. Hosted bingo with comedic drag queens, DJs, and big prizes. Cocktails and food served throughout. Regular themed nights. Bottomless brunch option available. More intimate and theatrical than Hijingo, with a warmer crowd atmosphere.",booking:"Book online in advance",price:"From ~£15pp for standard. Bottomless packages ~£45–55pp.",drinks:"Cocktails, beers, wine, food menu",hours:"Thu–Sun evenings and weekend brunches",slot:"Fixed show times, booked seats",vibe:"Night",outfit:"Fun and colourful — dress for a party",dur:"2–3 hrs",nearby:"Near Farringdon and Barbican stations, City of London.",web:"https://www.dabbers.bingo/",ig:"https://www.instagram.com/dabbersbingo/",status:"todo",x:478,y:148},
+  {id:33,name:"Frameless",area:"Marble Arch, W2",ag:"Soho / West End",cat:"immersive",short:"Floor-to-ceiling immersive digital art — Monet, Klimt, Michelangelo brought to life on 360° screens.",full:"Near Marble Arch. Four chapters of immersive digital art bringing famous artworks (Monet, Klimt, Michelangelo, Cézanne) to life on 360° floor-to-ceiling screens with music and motion. One of London's most visually stunning and photogenic experiences. Runs year-round.",booking:"Pre-book online",price:"~£22–35pp. Budget ~£30–40pp.",drinks:"Bar/café on site",hours:"Daily — check website for times",slot:"Timed entry, self-paced inside",vibe:"Day or night",outfit:"Smart casual — it's photogenic, dress for photos",dur:"1.5–2.5 hrs",nearby:"Near Marble Arch tube and Bond Street. A short walk from Oxford Street.",web:"https://frameless.com/",ig:"https://www.instagram.com/framelesslondon/",status:"wishlist",x:290,y:150},
+  {id:34,name:"Everyman Cinemas",area:"Multiple London locations",ag:"Kings Cross",cat:"immersive",short:"Boutique cinema with plush sofas, waiter service for cocktails and food, intimate atmosphere.",full:"Multiple London locations including King's Cross, Islington, Baker Street, Broadgate Circle (City), Canary Wharf and more. Plush sofas and armchairs. In-seat waiter service for cocktails, wine, beers, and food throughout the film. Proper date cinema. Check website for current screenings.",booking:"Book online — popular screenings sell out",price:"~£15–22pp per ticket. Budget ~£40–70pp with food and drinks.",drinks:"Full cocktail menu, wine, beers, food delivered to your seat",hours:"Daily",slot:"Fixed film times",vibe:"Day or night",outfit:"Casual — you'll be in a sofa",dur:"2–3.5 hrs",nearby:"Multiple locations — King's Cross, Islington, Baker Street, City etc.",web:"https://www.everymancinema.com/",ig:"https://www.instagram.com/everymancinema/",status:"todo",x:385,y:128},
+  {id:35,name:"Sherlock Holmes Pub",area:"10 Northumberland Street, Embankment",ag:"South Bank",cat:"pub",short:"Victorian-themed pub dedicated to Sherlock Holmes with a full 221B Baker Street reconstruction upstairs.",full:"10 Northumberland Street, WC2N 5DB, near Embankment tube. Victorian-era pub with wall-to-wall Holmes memorabilia. Upstairs is a full faithful reconstruction of 221B Baker Street — props, sets, period furniture, all original. Ground floor is a traditional pub. Full menu, cask ales, cocktails.",booking:"Walk-in, booking for groups",price:"Pub prices. Budget ~£25–40pp.",drinks:"Cask ales, cocktails, full food menu",hours:"Daily ~11am–11pm",slot:"Total freedom",vibe:"Day or night",outfit:"Casual",dur:"1.5–2 hrs",nearby:"10 Northumberland Street, WC2N. Near Embankment tube, Trafalgar Square, and the Strand.",web:"https://www.sherlockholmespub.com/",ig:null,status:"todo",x:362,y:172},
+  {id:36,name:"Rooftop Film Club",area:"Various rooftops across London (seasonal)",ag:"South Bank",cat:"immersive",short:"Open-air cinema on London rooftops — films under the stars with wireless headphones, blankets and city views.",full:"Various rooftop venues across London including Peckham Multi-Storey, Stratford, Kensington Roof Gardens, and more. Watch films outdoors under the stars with wireless headphones, blankets provided, and deckchairs. Food and cocktails available. Seasonal — spring through autumn.",booking:"Book online — sells out fast, especially weekends",price:"~£14–18pp per ticket. Budget ~£30–50pp with drinks.",drinks:"Cocktails, beers, wine, food available at each venue",hours:"Evening screenings (seasonal — spring to autumn)",slot:"Fixed film times",vibe:"Night (seasonal)",outfit:"Layer up — takes advice from locals: it's always colder than you think",dur:"2–3 hrs",nearby:"Various: Peckham, Stratford, Kensington, Canary Wharf rooftops.",web:"https://www.rooftopfilmclub.com/",ig:"https://www.instagram.com/rooftopfilmclub/",status:"wishlist",x:420,y:248},
+  {id:37,name:"Candlelight Concerts",area:"Various historic venues across London",ag:"South Bank",cat:"show",short:"Intimate concerts by candlelight in stunning London venues — classical or pop tributes by string quartets.",full:"Fever Events' Candlelight series. Performances range from classical (Vivaldi Four Seasons, Debussy, Chopin) to modern pop tributes (Taylor Swift, Coldplay, Ed Sheeran performed by string quartets). Held in stunning venues — churches, Gothic halls, rooftops. Atmospheric, romantic, and genuinely beautiful.",booking:"Book online — very popular, book weeks ahead",price:"~£20–45pp. Budget ~£25–50pp.",drinks:"No food/drink included — available at some venues",hours:"Evenings, multiple shows per night",slot:"Fixed show time, ~1 hr",vibe:"Night",outfit:"Smart casual to elegant — it feels like a special occasion",dur:"1–1.5 hrs (show only)",nearby:"Various iconic venues across London — check listings.",web:"https://feverup.com/m/candlelight",ig:null,status:"wishlist",x:408,y:175},
+  {id:38,name:"Boom Battle Bar",area:"The O2, SE10 / Oxford Street / Liverpool Street / Wandsworth",ag:"East London",cat:"activity bar",short:"Axe throwing, AR bowling, beer pong and more — party game venue with full bar and food.",full:"Multiple London locations including The O2 (Peninsula Square), Oxford Street, Liverpool Street, and Wandsworth. Games: axe throwing (£10pp for 30–60 min), AR bowling, beer pong, shuffleboard, and more. 'Boom Bundle' all-in package: game + 2 drinks + food. Lively music and atmosphere.",booking:"Booking recommended",price:"Axe throwing £10pp. Boom Bundle ~£35pp. Budget ~£40–60pp.",drinks:"Cocktails, beers, burgers, pizza, chicken wings",hours:"Daily (check by location)",slot:"Booked game sessions",vibe:"Day or night",outfit:"Casual — closed-toe shoes required for axe throwing",dur:"2–3 hrs",nearby:"O2: North Greenwich tube. Oxford Street: Oxford Circus. Liverpool Street: Liverpool Street station.",web:"https://boombattlebar.com/uk/",ig:"https://www.instagram.com/boombattlebar/",status:"todo",x:638,y:215},
+  {id:39,name:"Activate Games",area:"The O2 Arena, Greenwich, SE10",ag:"East London",cat:"experience",short:"Full-body interactive game arenas — dodge lasers, complete missions, solve puzzles. You're inside the video game.",full:"At The O2, SE10. Teams of 2–10 move through a series of game rooms — laser mazes, tech puzzles, interactive challenges — completing missions in real-life video game scenarios. Unlike escape rooms, you're physically inside the game. 60-min experience. Good for competitive dates.",booking:"Pre-book online",price:"~£25–35pp. Budget ~£35–50pp.",drinks:"No food/drink in experience — food options at The O2",hours:"Daily — check website",slot:"Booked time slot, ~60 mins",vibe:"Day or night",outfit:"Comfy clothes and trainers — active",dur:"1.5–2.5 hrs",nearby:"The O2, Peninsula Square, SE10. North Greenwich tube (Jubilee line).",web:"https://www.activategames.com/",ig:null,status:"wishlist",x:645,y:220},
+  {id:40,name:"Bat & Ball",area:"Stratford / Covent Garden",ag:"East London",cat:"activity bar",short:"Shuffleboard, pool, ping pong, interactive darts — relaxed activity bar with craft beers and great food.",full:"Two locations: Stratford and Covent Garden. Multiple activities: shuffleboard, pool tables, ping pong, interactive darts, and beer pong. More relaxed and affordable than dedicated activity bars. Good craft beer selection and food. Popular with a younger crowd.",booking:"Booking recommended, some walk-in",price:"Activity sessions from ~£8–15pp. Budget ~£35–55pp.",drinks:"Craft beers, cocktails, food menu",hours:"Daily",slot:"Booked activity sessions",vibe:"Day or night",outfit:"Casual",dur:"2–3 hrs",nearby:"Stratford: near Westfield and Olympic Park. Covent Garden: central West End.",web:"https://www.batandball.bar/",ig:null,status:"wishlist",x:608,y:165},
+  {id:41,name:"Control Room B",area:"Battersea Power Station, SW11",ag:"South London",cat:"pub",short:"Secretive bar inside the industrial corridors of Battersea Power Station — original machinery, Art Deco architecture.",full:"Inside the recently redeveloped Battersea Power Station. A bar built into the industrial corridors and control rooms of the power station itself — exposed original machinery, gauges, and remarkable Art Deco architecture. Craft cocktails with industrial-themed names. One of London's most unique bar settings.",booking:"Recommended",price:"Cocktails ~£13–16. Budget ~£40–65pp.",drinks:"Craft cocktails, beers, wines",hours:"Wed–Sun evenings",slot:"Table booking, freedom within session",vibe:"Night",outfit:"Smart casual to smart — a wow venue worth dressing up for",dur:"1.5–2.5 hrs",nearby:"Battersea Power Station (Northern line extension, Zone 1/2). Near Nine Elms.",web:null,ig:null,status:"wishlist",x:335,y:232},
+  {id:42,name:"Four Quarters",area:"Elephant & Castle / Hackney",ag:"South London",cat:"activity bar",short:"Retro arcade bar with free-to-play classic video games — Street Fighter, Pac-Man, Donkey Kong — just buy drinks.",full:"Multiple locations including Elephant & Castle (SE1) and Peckham. Free-to-play retro arcade machines (Street Fighter, Pac-Man, Donkey Kong, Tekken, and dozens more) while you drink. No tokens needed — just buy drinks and play all night. Craft beers on tap, cocktails, food options. Great low-key date.",booking:"Walk-in, booking available for groups",price:"No game fees — just drinks. Budget ~£25–45pp.",drinks:"Craft beers on tap, cocktails, food",hours:"Daily from evening",slot:"Total freedom",vibe:"Night",outfit:"Casual",dur:"2–3 hrs",nearby:"Elephant & Castle: Bakerloo and Northern lines. Peckham: bus from Elephant & Castle.",web:"https://www.fourquarters.bar/",ig:"https://www.instagram.com/fourquartersbar/",status:"todo",x:438,y:212},
+  {id:43,name:"Sip & Paint",area:"Various London locations",ag:"Soho / West End",cat:"experience",short:"Guided painting class with wine or cocktails included — no experience needed, all supplies provided.",full:"Multiple providers across London including Rembrandt London and others. Paint a guided artwork while sipping wine or cocktails. Instructor-led — no previous experience needed. All art supplies included. Relaxed and social. Great for a creative and slightly unusual date.",booking:"Book online in advance",price:"~£30–50pp including art supplies. Budget ~£35–60pp with drinks.",drinks:"Wine, cocktails, and sometimes food available",hours:"Evenings and weekend afternoons",slot:"Fixed class time (~2–2.5 hrs)",vibe:"Day or night",outfit:"Wear something you don't mind getting paint on",dur:"2–2.5 hrs",nearby:"Various locations — check specific provider websites.",web:"https://www.rembrandtlondon.com/",ig:null,status:"wishlist",x:330,y:153},
+  {id:44,name:"Roller Nation",area:"117 Bruce Grove, Tottenham, N17",ag:"North London",cat:"bowling",short:"London's premier roller disco — themed club nights, diner, garden, skate hire included.",full:"117 Bruce Grove, N17 6UR. Purpose-built roller rink with themed nights weekly. Skate hire included. No hourly limit on night sessions. Diner/bar on site. Outdoor garden. Club nights themes vary: disco, queer nights, Big Cheese karaoke roller disco. Open Thu–Sun.",booking:"Book online",price:"From ~£15pp. Budget ~£25–45pp.",drinks:"Licensed bar, diner food",hours:"Thu–Sun evenings and selected daytime",slot:"Session booking",vibe:"Night",outfit:"Roller disco glam — legwarmers, sparkles, anything fun",dur:"2–4 hrs",nearby:"Bruce Grove, Tottenham (Overground/Weaver Line, ~20 mins from Liverpool Street).",web:"https://rollernation.com/",ig:"https://www.instagram.com/rollernation/",status:"todo",x:475,y:62}
 ];
 
-const categoryColors = {
-  "mini golf": "#D85A30",
-  "speakeasy": "#534AB7",
-  "activity bar": "#1D9E75",
-  "pub": "#888780",
-  "experience": "#D4537E",
-  "show": "#378ADD",
-  "immersive": "#BA7517",
-  "bowling": "#1D9E75"
+const uniqueSpots = spots;
+let cf='all', ca='all', cs=null, chl=null, cv='map';
+
+// ─── PARTICLES ───
+(function(){
+  const c=document.getElementById('particles');
+  const sizes=[2,2,3,2,4,2,3,2,2,3,2,2,4,2,3,2,2,2,3,4,2,2,2,3,2,2];
+  const poses=[[10,20],[15,70],[20,40],[25,80],[30,15],[35,60],[40,30],[45,90],[50,25],[55,65],[60,45],[65,10],[70,75],[75,35],[80,55],[85,25],[90,85],[12,50],[22,10],[32,90],[42,68],[52,18],[62,82],[72,48],[82,12],[92,60]];
+  const ops=[0.05,0.07,0.06,0.08,0.05,0.07,0.06,0.04,0.07,0.05,0.08,0.06,0.04,0.07,0.05,0.06,0.08,0.05,0.07,0.06,0.05,0.08,0.04,0.06,0.07,0.05];
+  const vys=[-30,-50,-25,-45,-35,-55,-20,-40,-60,-30,-45,-25,-50,-35,-55,-20,-40,-30,-25,-60,-35,-45,-20,-50,-30,-40];
+  const durs=[7,9,8,11,7.5,10,8.5,12,7,9.5,8,10.5,7.5,11,8,9,7,10,8.5,12,7.5,9,8,11,7,9.5];
+  const delays=[0,1.5,3,0.5,2,4,1,2.5,0.8,3.5,1.2,4.5,2.2,0.3,3.8,1.8,4.2,0.6,2.8,1.4,3.2,0.9,4.8,2.1,1.6,3.7];
+  sizes.forEach((sz,i)=>{
+    const d=document.createElement('div');
+    d.className='particle';
+    d.style.cssText=`width:${sz}px;height:${sz}px;left:${poses[i][0]}%;top:${poses[i][1]}%;--max-op:${ops[i]};--vy:${vys[i]}px;--dur:${durs[i]}s;--delay:${delays[i]}s`;
+    c.appendChild(d);
+  });
+})();
+
+// ─── BADGE MAPS ───
+const statusBadge={
+  done:'<span class="badge sbdone"><i class="ti ti-check" style="font-size:9px"></i> Done</span>',
+  todo:'<span class="badge sbtodo"><i class="ti ti-clock" style="font-size:9px"></i> Want to do</span>',
+  wishlist:'<span class="badge sbwl"><i class="ti ti-star" style="font-size:9px"></i> Found online</span>'
 };
 
-let activeFilter = "all";
-let activeAreaFilter = "all";
-let activeStatusFilter = null;
-let activeView = "map";
-let highlightedId = null;
-let searchQuery = "";
+function catBadgeClass(c){return{"mini golf":"bp","speakeasy":"bs","activity bar":"bc","pub":"bw","experience":"bp","show":"bn","immersive":"ba","bowling":"bg","restaurant":"bm","seasonal":"bg"}[c]||"bc";}
+function dnClass(v){return v.includes('Night')&&v.includes('Day')?'bdayn':v.includes('Night')?'bnight':'bday';}
+function dnLabel(v){return v.includes('Night')&&v.includes('Day')?'Day / Night':v.includes('Night')?'Night':'Day';}
 
-function getCategoryColor(cat) {
-  return categoryColors[cat] || "#888780";
+// ─── FILTER LOGIC ───
+function setF(f){
+  cf=f;
+  document.querySelectorAll('.chip').forEach(c=>{if(c.id&&c.id.startsWith('f-'))c.classList.remove('active')});
+  const el=document.getElementById('f-'+f);if(el)el.classList.add('active');
+  render();
 }
-
-function setFilter(f) {
-  activeFilter = f;
-  document.querySelectorAll('.filters .chip').forEach(c => {
-    if (c.id && c.id.startsWith('f-')) c.classList.remove('active');
-  });
-  const el = document.getElementById('f-' + f);
-  if (el) el.classList.add('active');
+function setA(a){
+  ca=a;
+  document.querySelectorAll('.chip').forEach(c=>{if(c.id&&c.id.startsWith('a-'))c.classList.remove('active')});
+  const el=document.getElementById('a-'+a);if(el)el.classList.add('active');
+  render();
+}
+function toggleS(s){
+  cs=cs===s?null:s;
+  document.querySelectorAll('.sbtn').forEach(b=>b.classList.remove('active'));
+  if(cs){const el=document.getElementById('sb-'+s);if(el)el.classList.add('active');}
+  render();
+}
+function setV(v){
+  cv=v;
+  document.getElementById('mapView').style.display=v==='map'?'block':'none';
+  document.getElementById('cardsView').style.display=v==='cards'?'block':'none';
+  document.getElementById('tv-map').classList.toggle('active',v==='map');
+  document.getElementById('tv-cards').classList.toggle('active',v==='cards');
+  document.getElementById('tv-map').setAttribute('aria-selected',v==='map');
+  document.getElementById('tv-cards').setAttribute('aria-selected',v==='cards');
   render();
 }
 
-function setAreaFilter(a) {
-  activeAreaFilter = a;
-  document.querySelectorAll('.filters .chip').forEach(c => {
-    if (c.id && c.id.startsWith('a-')) c.classList.remove('active');
-  });
-  const el = document.getElementById('a-' + a);
-  if (el) el.classList.add('active');
-  render();
-}
-
-function toggleStatus(s) {
-  activeStatusFilter = activeStatusFilter === s ? null : s;
-  document.querySelectorAll('.status-btn').forEach(b => b.classList.remove('active'));
-  if (activeStatusFilter) {
-    const el = document.getElementById('sb-' + s);
-    if (el) el.classList.add('active');
-  }
-  render();
-}
-
-function filterSpots() {
-  searchQuery = document.getElementById('searchInput').value.toLowerCase();
-  render();
-}
-
-function getFilteredSpots() {
-  return spots.filter(s => {
-    const matchCat = activeFilter === 'all' || s.category === activeFilter;
-    const matchArea = activeAreaFilter === 'all' || s.areaGroup === activeAreaFilter;
-    const matchStatus = !activeStatusFilter || s.status === activeStatusFilter;
-    const matchSearch = !searchQuery ||
-      s.name.toLowerCase().includes(searchQuery) ||
-      s.area.toLowerCase().includes(searchQuery) ||
-      s.shortDesc.toLowerCase().includes(searchQuery) ||
-      s.category.toLowerCase().includes(searchQuery);
-    return matchCat && matchArea && matchStatus && matchSearch;
+function getFiltered(){
+  const q=document.getElementById('si').value.toLowerCase().trim();
+  return uniqueSpots.filter(s=>{
+    const mc=cf==='all'||s.cat===cf;
+    const ma=ca==='all'||s.ag===ca;
+    const ms=!cs||s.status===cs;
+    const mq=!q||s.name.toLowerCase().includes(q)||s.area.toLowerCase().includes(q)||s.short.toLowerCase().includes(q)||s.cat.toLowerCase().includes(q)||(s.full&&s.full.toLowerCase().includes(q));
+    return mc&&ma&&ms&&mq;
   });
 }
 
-function setView(v) {
-  activeView = v;
-  document.getElementById('mapView').style.display = v === 'map' ? 'block' : 'none';
-  document.getElementById('cardsView').style.display = v === 'cards' ? 'block' : 'none';
-  document.getElementById('tab-map').classList.toggle('active', v === 'map');
-  document.getElementById('tab-cards').classList.toggle('active', v === 'cards');
+// ─── HIGHLIGHT & DETAIL ───
+function highlightSpot(id){
+  chl=chl===id?null:id;
   render();
+  if(chl){const s=uniqueSpots.find(x=>x.id===id);if(s)showDetail(s);}
+  else closeD();
 }
 
-function highlightSpot(id) {
-  highlightedId = highlightedId === id ? null : id;
-  render();
-  if (highlightedId) {
-    const spot = spots.find(s => s.id === id);
-    if (spot) showDetail(spot);
-  } else {
-    closeDetail();
-  }
-}
+function showDetail(s){
+  const links=[];
+  if(s.web) links.push(`<a href="${s.web}" target="_blank" rel="noopener"><i class="ti ti-world" style="font-size:13px"></i> Website</a>`);
+  if(s.ig) links.push(`<a href="${s.ig}" target="_blank" rel="noopener"><i class="ti ti-brand-instagram" style="font-size:13px"></i> Instagram</a>`);
 
-function showDetail(spot) {
-  const links = [];
-  if (spot.website) links.push(`<a href="${spot.website}" target="_blank"><i class="ti ti-world" aria-hidden="true" style="font-size:14px;vertical-align:-1px;"></i> Website</a>`);
-  if (spot.instagram) links.push(`<a href="${spot.instagram}" target="_blank"><i class="ti ti-brand-instagram" aria-hidden="true" style="font-size:14px;vertical-align:-1px;"></i> Instagram</a>`);
+  const seas=s.cat==='seasonal'?'<span class="seasonal-pill" style="display:inline-flex;margin-right:8px"><i class="ti ti-snowflake" style="font-size:9px"></i> Seasonal</span>':'';
+  const accent=catCol[s.cat]||'#060020';
 
-  const statusLabels = { done: 'Done', todo: 'Want to do', wishlist: 'Found online' };
-  const statusBadgeClass = { done: 'badge-done', todo: 'badge-todo', wishlist: 'badge-wishlist' };
-
-  document.getElementById('detailContent').innerHTML = `
-    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:4px;">
+  document.getElementById('dc').innerHTML=`
+    <div class="detail-header">
       <div>
-        <div class="detail-title">${spot.name}</div>
-        <div class="detail-area"><i class="ti ti-map-pin" aria-hidden="true" style="font-size:13px;vertical-align:-1px;"></i> ${spot.area}</div>
+        <div style="margin-bottom:6px">${seas}${statusBadge[s.status]||''}</div>
+        <div class="detail-name">${s.name}</div>
       </div>
-      <span class="badge ${statusBadgeClass[spot.status]}" style="flex-shrink:0;">${statusLabels[spot.status]}</span>
+      <button class="detail-close" onclick="closeD()" aria-label="Close details">&#x2715;</button>
     </div>
-    <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:12px;">${spot.fullDesc}</p>
+    <div class="detail-area"><i class="ti ti-map-pin" style="font-size:12px"></i> ${s.area}</div>
+    <div class="detail-full">${s.full}</div>
     <div class="detail-grid">
-      <div class="detail-field"><label>Booking</label><p>${spot.booking}</p></div>
-      <div class="detail-field"><label>Estimated spend</label><p>${spot.price}</p></div>
-      <div class="detail-field"><label>Drinks & food</label><p>${spot.drinks}</p></div>
-      <div class="detail-field"><label>Hours</label><p>${spot.hours}</p></div>
-      <div class="detail-field"><label>Time format</label><p>${spot.timeSlot}</p></div>
-      <div class="detail-field"><label>Estimated time there</label><p>${spot.duration}</p></div>
-      <div class="detail-field"><label>Day or night</label><p>${spot.dayOrNight}</p></div>
-      <div class="detail-field"><label>Outfit suggestion</label><p>${spot.outfit}</p></div>
-      <div class="detail-field" style="grid-column:1/-1;"><label>Area & nearby</label><p>${spot.nearby}</p></div>
+      <div class="detail-field"><label>Booking</label><p>${s.booking}</p></div>
+      <div class="detail-field"><label>Estimated spend</label><p>${s.price}</p></div>
+      <div class="detail-field"><label>Drinks & food</label><p>${s.drinks}</p></div>
+      <div class="detail-field"><label>Opening hours</label><p>${s.hours}</p></div>
+      <div class="detail-field"><label>Time format</label><p>${s.slot}</p></div>
+      <div class="detail-field"><label>Time there</label><p>${s.dur}</p></div>
+      <div class="detail-field"><label>Day or night</label><p>${s.vibe}</p></div>
+      <div class="detail-field"><label>Outfit suggestion</label><p>${s.outfit}</p></div>
+      <div class="detail-field" style="grid-column:1/-1"><label>Area & nearby</label><p>${s.nearby}</p></div>
     </div>
-    ${links.length ? `<div class="detail-links">${links.join('')}</div>` : ''}
-    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
-      <span style="font-size:12px;color:var(--color-text-secondary);">Update status:</span>
-      <button onclick="updateStatus(${spot.id},'done')" style="font-size:12px;padding:3px 10px;border-radius:999px;border:0.5px solid #5DCAA5;background:#E1F5EE;color:#085041;cursor:pointer;"><i class="ti ti-check" aria-hidden="true"></i> Done</button>
-      <button onclick="updateStatus(${spot.id},'todo')" style="font-size:12px;padding:3px 10px;border-radius:999px;border:0.5px solid #378ADD;background:#E6F1FB;color:#0C447C;cursor:pointer;"><i class="ti ti-clock" aria-hidden="true"></i> Want to do</button>
-      <button onclick="updateStatus(${spot.id},'wishlist')" style="font-size:12px;padding:3px 10px;border-radius:999px;border:0.5px solid #EF9F27;background:#FAEEDA;color:#633806;cursor:pointer;"><i class="ti ti-star" aria-hidden="true"></i> Found online</button>
-    </div>
-  `;
-  document.getElementById('detailPanel').classList.add('open');
-  setTimeout(() => document.getElementById('detailPanel').scrollIntoView({behavior:'smooth',block:'nearest'}), 100);
+    ${links.length?`<div class="detail-links">${links.join('')}</div>`:''}
+    <div class="status-update">
+      <span class="status-update-label">Update status</span>
+      <button class="status-btn" onclick="updateStatus(${s.id},'done')" style="border-color:#5dcaa5;background:#E1F5EE;color:#085041"><i class="ti ti-check"></i> Done</button>
+      <button class="status-btn" onclick="updateStatus(${s.id},'todo')" style="border-color:#378add;background:#E6F1FB;color:#0c447c"><i class="ti ti-clock"></i> Want to do</button>
+      <button class="status-btn" onclick="updateStatus(${s.id},'wishlist')" style="border-color:#ef9f27;background:#FAEEDA;color:#633806"><i class="ti ti-star"></i> Found online</button>
+    </div>`;
+
+  const dp=document.getElementById('dp');
+  dp.classList.add('open');
+  dp.style.borderTopColor=accent;
+  dp.style.borderTopWidth='3px';
+  requestAnimationFrame(()=>{ dp.scrollIntoView({behavior:'smooth',block:'nearest'}); });
 }
 
-function updateStatus(id, newStatus) {
-  const spot = spots.find(s => s.id === id);
-  if (spot) {
-    spot.status = newStatus;
-    render();
-    showDetail(spot);
-  }
+function updateStatus(id,ns){
+  const s=uniqueSpots.find(x=>x.id===id);
+  if(s){s.status=ns;render();showDetail(s);}
 }
 
-function closeDetail() {
-  document.getElementById('detailPanel').classList.remove('open');
-  highlightedId = null;
+function closeD(){
+  document.getElementById('dp').classList.remove('open');
+  chl=null;
   render();
 }
 
-function renderMap() {
-  const filtered = getFilteredSpots();
-  const svg = document.getElementById('mapSvg');
+// ─── CARD RENDER ───
+function renderCard(s){
+  const hl=s.id===chl;
+  const accent=catCol[s.cat]||'#060020';
+  const seas=s.cat==='seasonal'?'<span class="seasonal-pill" style="font-size:9px;padding:2px 6px"><i class="ti ti-snowflake" style="font-size:8px"></i></span> ':'';
 
-  const mapBg = `
-    <rect x="0" y="0" width="680" height="340" fill="#dce8f0" rx="0"/>
-    <rect x="0" y="220" width="680" height="120" fill="#d0dce6" rx="0" opacity="0.5"/>
-    <path d="M 180 200 Q 220 180 260 195 Q 300 205 340 195 Q 380 185 420 195 Q 460 205 500 190" stroke="#b8ccd8" stroke-width="30" fill="none" stroke-linecap="round" opacity="0.7"/>
-    <path d="M 180 200 Q 220 180 260 195 Q 300 205 340 195 Q 380 185 420 195 Q 460 205 500 190" stroke="#c8dae4" stroke-width="28" fill="none" stroke-linecap="round"/>
-    <text x="310" y="204" font-size="9" fill="#8aabb8" text-anchor="middle" opacity="0.8">River Thames</text>
-    <text x="80" y="170" font-size="10" fill="#9ab4c0" opacity="0.7">West</text>
-    <text x="580" y="170" font-size="10" fill="#9ab4c0" opacity="0.7">East</text>
-    <text x="340" y="30" font-size="10" fill="#9ab4c0" opacity="0.7" text-anchor="middle">Central London (approximate positions)</text>
-  `;
+  return `<div class="card${hl?' hl':''}" onclick="highlightSpot(${s.id})" style="--card-accent:${accent}" role="button" tabindex="0" aria-label="View details for ${s.name}">
+    <div class="card-top">
+      <div class="card-name">${seas}${s.name}</div>
+      ${statusBadge[s.status]||''}
+    </div>
+    <div class="card-area"><i class="ti ti-map-pin"></i> ${s.area.split('/')[0].trim()}</div>
+    <div class="badges">
+      <span class="badge ${catBadgeClass(s.cat)}">${s.cat}</span>
+      <span class="badge ${dnClass(s.vibe)}">${dnLabel(s.vibe)}</span>
+    </div>
+    <p class="card-desc">${s.short}</p>
+    <div class="card-meta">
+      <span><i class="ti ti-ticket"></i> ${s.booking.split(',')[0].split('—')[0].trim()}</span>
+      <span><i class="ti ti-clock"></i> ${s.dur}</span>
+    </div>
+  </div>`;
+}
 
-  const pinsHtml = spots.map(s => {
-    const isHighlighted = s.id === highlightedId;
-    const inFilter = filtered.includes(s);
-    const col = getCategoryColor(s.category);
-    const opacity = inFilter ? 1 : 0.2;
-    return `
-      <g class="map-pin${isHighlighted ? ' highlighted' : ''}" opacity="${opacity}"
-        onclick="highlightSpot(${s.id})"
-        onmouseenter="showTooltip(event, '${s.name.replace(/'/g,"\\'")}', '${s.area.split('/')[0].trim().replace(/'/g,"\\'")}')"
-        onmouseleave="hideTooltip()"
-        style="cursor:pointer;">
-        <circle cx="${s.x}" cy="${s.y}" r="${isHighlighted ? 14 : 10}" fill="${col}" opacity="0.18"/>
-        <circle cx="${s.x}" cy="${s.y}" r="6" fill="${col}"/>
-        ${isHighlighted ? `<circle cx="${s.x}" cy="${s.y}" r="6" fill="none" stroke="${col}" stroke-width="2.5"/>` : ''}
-        <circle cx="${s.x}" cy="${s.y}" r="3" fill="white"/>
-      </g>
-    `;
+// ─── MAP RENDER ───
+function renderMap(){
+  const filtered=getFiltered();
+  const svg=document.getElementById('ms');
+
+  const mapBg=`
+    <defs>
+      <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#c8dae8" stop-opacity="0"/>
+        <stop offset="20%" stop-color="#c8dae8"/>
+        <stop offset="80%" stop-color="#c8dae8"/>
+        <stop offset="100%" stop-color="#c8dae8" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <rect x="0" y="0" width="900" height="320" fill="#E8EFF4"/>
+    <path d="M 140 218 Q 200 194 265 208 Q 330 218 395 204 Q 455 193 518 206 Q 575 216 640 200 Q 700 188 760 202" stroke="url(#riverGrad)" stroke-width="32" fill="none" stroke-linecap="round" opacity="0.9"/>
+    <path d="M 140 218 Q 200 194 265 208 Q 330 218 395 204 Q 455 193 518 206 Q 575 216 640 200 Q 700 188 760 202" stroke="#D4E6F1" stroke-width="28" fill="none" stroke-linecap="round"/>
+    <text x="430" y="214" font-size="8.5" fill="#8AADBF" text-anchor="middle" font-family="DM Sans, sans-serif" letter-spacing="0.12em" opacity="0.9">RIVER THAMES</text>
+    <text x="450" y="18" font-size="9" fill="#A4B8C4" text-anchor="middle" font-family="DM Sans, sans-serif" letter-spacing="0.14em" opacity="0.75">CENTRAL LONDON — APPROXIMATE POSITIONS</text>
+    <text x="80" y="178" font-size="8" fill="#A4B8C4" font-family="DM Sans, sans-serif" letter-spacing="0.1em" opacity="0.65">WEST</text>
+    <text x="808" y="178" font-size="8" fill="#A4B8C4" font-family="DM Sans, sans-serif" letter-spacing="0.1em" opacity="0.65">EAST</text>`;
+
+  const pinsHtml=uniqueSpots.map(s=>{
+    const inF=filtered.includes(s);
+    const hl=s.id===chl;
+    const col=catCol[s.cat]||'#888780';
+    const op=inF?1:0.12;
+    return `<g class="map-pin" opacity="${op}" onclick="highlightSpot(${s.id})"
+      onmouseenter="showTT(event,'${s.name.replace(/'/g,"\\'").replace(/"/g,'&quot;')}','${s.area.split('/')[0].trim().replace(/'/g,"\\'")}','${s.cat}')"
+      onmouseleave="hideTT()"
+      role="button" tabindex="${inF?0:-1}" aria-label="${s.name}">
+      <circle cx="${s.x}" cy="${s.y}" r="${hl?16:12}" fill="${col}" opacity="0.15"/>
+      <circle cx="${s.x}" cy="${s.y}" r="${hl?7:5.5}" fill="${col}"/>
+      ${hl?`<circle cx="${s.x}" cy="${s.y}" r="10" fill="none" stroke="${col}" stroke-width="2" opacity="0.5"/>
+             <circle cx="${s.x}" cy="${s.y}" r="14" fill="none" stroke="${col}" stroke-width="1" opacity="0.2"/>`:``}
+      <circle cx="${s.x}" cy="${s.y}" r="${hl?2.5:2}" fill="white"/>
+    </g>`;
   }).join('');
 
-  svg.innerHTML = mapBg + pinsHtml;
+  svg.innerHTML=mapBg+pinsHtml;
 
-  document.getElementById('mapCount').textContent = `Showing ${filtered.length} of ${spots.length} venues`;
-
-  const cardsHtml = filtered.map(s => renderCard(s)).join('');
-  document.getElementById('mapCards').innerHTML = cardsHtml || '<div class="empty-state">No venues match your filters.</div>';
+  const fl=filtered.length;
+  document.getElementById('mcl').textContent=`Showing ${fl} of ${uniqueSpots.length} venues`;
+  document.getElementById('section-count').textContent=`${fl} venue${fl!==1?'s':''}`;
+  document.getElementById('mcards').innerHTML=fl?filtered.map(s=>renderCard(s)).join(''):'<div class="empty"><div class="empty-title">No venues found</div>Try a different search or filter</div>';
 }
 
-function renderCards() {
-  const filtered = getFilteredSpots();
-  document.getElementById('cardsCount').textContent = `Showing ${filtered.length} of ${spots.length} venues`;
-  const html = filtered.map(s => renderCard(s)).join('');
-  document.getElementById('cardsGrid').innerHTML = html || '<div class="empty-state">No venues match your filters.</div>';
+// ─── CARDS RENDER ───
+function renderCards(){
+  const filtered=getFiltered();
+  const fl=filtered.length;
+  document.getElementById('ccl').textContent=`Showing ${fl} of ${uniqueSpots.length} venues`;
+  document.getElementById('section-count').textContent=`${fl} venue${fl!==1?'s':''}`;
+  document.getElementById('cgrid').innerHTML=fl?filtered.map(s=>renderCard(s)).join(''):'<div class="empty"><div class="empty-title">No venues found</div>Try a different search or filter</div>';
 }
 
-function renderCard(s) {
-  const isHighlighted = s.id === highlightedId;
-  const catBadgeClass = {
-    "mini golf": "badge-category",
-    "speakeasy": "badge-speakeasy",
-    "activity bar": "badge-category",
-    "pub": "badge-walkin",
-    "experience": "badge-musical",
-    "show": "badge-show",
-    "immersive": "badge-night",
-    "bowling": "badge-sport"
-  }[s.category] || "badge-category";
-
-  const statusBadge = {
-    done: '<span class="badge badge-done"><i class="ti ti-check" aria-hidden="true" style="font-size:10px;"></i> Done</span>',
-    todo: '<span class="badge badge-todo"><i class="ti ti-clock" aria-hidden="true" style="font-size:10px;"></i> Want to do</span>',
-    wishlist: '<span class="badge badge-wishlist"><i class="ti ti-star" aria-hidden="true" style="font-size:10px;"></i> Found online</span>'
-  }[s.status] || '';
-
-  const timeIcon = s.dayOrNight.includes('Night') ? 'ti-moon' : (s.dayOrNight.includes('Day') ? 'ti-sun' : 'ti-sun-moon');
-
-  return `
-    <div class="card${isHighlighted ? ' highlighted' : ''}" onclick="highlightSpot(${s.id})">
-      <div class="card-header">
-        <div>
-          <div class="card-name">${s.name}</div>
-          <div class="card-area"><i class="ti ti-map-pin" aria-hidden="true" style="font-size:11px;vertical-align:-1px;"></i> ${s.area.split('/')[0].trim()}</div>
-        </div>
-        ${statusBadge}
-      </div>
-      <div class="card-badges">
-        <span class="badge ${catBadgeClass}">${s.category}</span>
-        <span class="badge ${s.dayOrNight.includes('Night') ? 'badge-night' : 'badge-day'}"><i class="ti ${timeIcon}" aria-hidden="true" style="font-size:10px;"></i> ${s.dayOrNight}</span>
-      </div>
-      <p class="card-desc">${s.shortDesc}</p>
-      <div class="card-meta">
-        <span><i class="ti ti-ticket" aria-hidden="true" style="font-size:12px;"></i> ${s.booking.split(',')[0]}</span>
-        <span><i class="ti ti-clock" aria-hidden="true" style="font-size:12px;"></i> ${s.duration}</span>
-      </div>
-    </div>
-  `;
+// ─── TOOLTIP ───
+function showTT(e,name,area,cat){
+  const tt=document.getElementById('mtt');
+  const r=document.getElementById('mc').getBoundingClientRect();
+  tt.innerHTML=`<strong>${name}</strong><span>${area} · ${cat}</span>`;
+  tt.style.display='block';
+  tt.style.left=Math.min(e.clientX-r.left+16,r.width-180)+'px';
+  tt.style.top=Math.max(e.clientY-r.top-60,6)+'px';
 }
+function hideTT(){document.getElementById('mtt').style.display='none';}
 
-function showTooltip(e, name, area) {
-  const tooltip = document.getElementById('mapTooltip');
-  const container = document.getElementById('mapContainer');
-  const rect = container.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  tooltip.innerHTML = `<strong>${name}</strong><span>${area}</span>`;
-  tooltip.style.display = 'block';
-  tooltip.style.left = Math.min(x + 12, rect.width - 170) + 'px';
-  tooltip.style.top = Math.max(y - 50, 8) + 'px';
-}
+// ─── KEYBOARD ACCESSIBILITY ───
+document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&document.activeElement.classList.contains('card')){
+    document.activeElement.click();
+  }
+  if(e.key==='Escape'){closeD();}
+});
 
-function hideTooltip() {
-  document.getElementById('mapTooltip').style.display = 'none';
-}
-
-function render() {
-  if (activeView === 'map') renderMap();
-  else renderCards();
-}
-
+// ─── INIT ───
+function render(){cv==='map'?renderMap():renderCards();}
 render();
 </script>
-</body></html>
+</body>
+</html>
